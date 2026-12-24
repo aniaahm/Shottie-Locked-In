@@ -505,49 +505,124 @@
     };
 
     const ENVIRONMENTS = {
-      backseat_room: {
-        id: "backseat_room",
-        name: "BACKSEAT ROOM",
-        bgUrl: "./assets/rooms/backseat-room.png",
-        gradient: "linear-gradient(155deg, #2b323a 0%, #191c22 65%, #111215 100%)",
-        overlay: "rgba(18, 20, 26, 0.34)",
-        groupBottom: "18%",
-        groupScale: 1.04,
-        seats: {
-          solo:  [{ left: "50%", bottom: "18%", scale: 1.05 }],
-          duo:   [{ left: "36%", bottom: "18%", scale: 1.0 }, { left: "65%", bottom: "18%", scale: 1.0 }],
-          group: [{ left: "26%", bottom: "19%", scale: 0.94 }, { left: "51%", bottom: "22%", scale: 0.9 }, { left: "75%", bottom: "18%", scale: 0.94 }]
-        }
-      },
-      moonwalkin_room: {
-        id: "moonwalkin_room",
-        name: "MOONWALKIN ROOM",
-        bgUrl: "./assets/rooms/moonwalkin-room.png",
-        gradient: "linear-gradient(160deg, #5c4632 0%, #33241a 70%, #1d140f 100%)",
-        overlay: "rgba(44, 24, 16, 0.28)",
-        groupBottom: "16%",
-        groupScale: 1.04,
-        seats: {
-          solo:  [{ left: "52%", bottom: "16%", scale: 1.05 }],
-          duo:   [{ left: "38%", bottom: "16%", scale: 1.0 }, { left: "66%", bottom: "16%", scale: 1.0 }],
-          group: [{ left: "28%", bottom: "17%", scale: 0.95 }, { left: "52%", bottom: "16%", scale: 0.96 }, { left: "76%", bottom: "17%", scale: 0.95 }]
-        }
-      },
-      classic_study_room: {
-        id: "classic_study_room",
-        name: "CLASSIC STUDY ROOM",
-        bgUrl: "./assets/rooms/classic-study-room.png",
-        gradient: "linear-gradient(160deg, #4b2421 0%, #2a1815 72%, #18100e 100%)",
-        overlay: "rgba(32, 14, 12, 0.32)",
-        groupBottom: "15%",
-        groupScale: 1.04,
-        seats: {
-          solo:  [{ left: "48%", bottom: "15%", scale: 1.04 }],
-          duo:   [{ left: "34%", bottom: "15%", scale: 1.0 }, { left: "62%", bottom: "15%", scale: 1.0 }],
-          group: [{ left: "24%", bottom: "16%", scale: 0.94 }, { left: "49%", bottom: "16%", scale: 0.94 }, { left: "74%", bottom: "15%", scale: 0.94 }]
-        }
-      }
-    };
+  moonwalkin: {
+    id: "moonwalkin",
+    name: "MOONWALKIN ROOM",
+    bgUrl: "https://i.postimg.cc/DwFndG08/Moonwalkin.jpg",
+    gradient: "linear-gradient(160deg, #5c4632 0%, #33241a 70%, #1d140f 100%)",
+    overlay: "rgba(44, 24, 16, 0.28)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "52%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "38%", bottom: "16%", scale: 1.0 }, { left: "66%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  saucin: {
+    id: "saucin",
+    name: "SAUCIN ROOM",
+    bgUrl: "https://i.postimg.cc/y8PBfN3w/Saucin.jpg",
+    gradient: "linear-gradient(160deg, #5d2622 0%, #2e1513 70%, #170c0b 100%)",
+    overlay: "rgba(40, 14, 12, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  facetime: {
+    id: "facetime",
+    name: "FACETIME ROOM",
+    bgUrl: "https://i.postimg.cc/4xZsbcyg/Facetime.jpg",
+    gradient: "linear-gradient(160deg, #354152 0%, #1f2630 70%, #12151b 100%)",
+    overlay: "rgba(18, 24, 34, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  backseat: {
+    id: "backseat",
+    name: "BACKSEAT ROOM",
+    bgUrl: "https://i.postimg.cc/m27THjbm/Backseat.jpg",
+    gradient: "linear-gradient(155deg, #2b323a 0%, #191c22 65%, #111215 100%)",
+    overlay: "rgba(18, 20, 26, 0.34)",
+    groupBottom: "18%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "18%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "18%", scale: 1.0 }, { left: "65%", bottom: "18%", scale: 1.0 }]
+    }
+  },
+  moya: {
+    id: "moya",
+    name: "MOYA ROOM",
+    bgUrl: "https://i.postimg.cc/zGj5dfHp/Moya.jpg",
+    gradient: "linear-gradient(160deg, #4b3d4a 0%, #2a2129 70%, #161115 100%)",
+    overlay: "rgba(28, 20, 28, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  foursho_4sho: {
+    id: "foursho_4sho",
+    name: "4SHO 4SHO ROOM",
+    bgUrl: "https://i.postimg.cc/bY7zrWjm/4SHO-4SHO.jpg",
+    gradient: "linear-gradient(160deg, #4c3b2c 0%, #2a2018 70%, #17110d 100%)",
+    overlay: "rgba(30, 22, 14, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  masterpiece: {
+    id: "masterpiece",
+    name: "MASTERPIECE ROOM",
+    bgUrl: "https://i.postimg.cc/Y9Jw4GTp/Masterpiece.jpg",
+    gradient: "linear-gradient(160deg, #453528 0%, #271e17 70%, #15100c 100%)",
+    overlay: "rgba(26, 20, 14, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  bananas: {
+    id: "bananas",
+    name: "BANANAS ROOM",
+    bgUrl: "https://i.postimg.cc/4xZsbcyR/Bananas.jpg",
+    gradient: "linear-gradient(160deg, #5d4d24 0%, #332a14 70%, #1a150a 100%)",
+    overlay: "rgba(38, 30, 10, 0.28)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  },
+  beep_beep: {
+    id: "beep_beep",
+    name: "BEEP BEEP ROOM",
+    bgUrl: "https://i.postimg.cc/NjYB7XFt/Beep-Beep.jpg",
+    gradient: "linear-gradient(160deg, #2d4447 0%, #182527 70%, #0e1516 100%)",
+    overlay: "rgba(14, 24, 26, 0.30)",
+    groupBottom: "16%",
+    groupScale: 1.04,
+    seats: {
+      solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+      duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }]
+    }
+  }
+};
 
     const packImages = {
       shot_callers: { title: "SHOT CALLERS", cards: [], random: [] },
