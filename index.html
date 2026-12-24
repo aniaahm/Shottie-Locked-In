@@ -190,7 +190,12 @@
       color: var(--ink); font-size: 0.64rem; font-weight: 700; transition: all 0.16s ease;
     }
     .buddy-card.selected { border-color: var(--accent); background: var(--surface-solid); box-shadow: inset 0 0 0 1px var(--accent); }
+    .buddy-card.disabled { opacity: 0.55; cursor: not-allowed; }
     .buddy-card img { width: 34px; height: 34px; object-fit: contain; }
+    .group-note {
+      font-size: 0.72rem; color: var(--muted); background: var(--surface-2);
+      border: 1px dashed var(--border); border-radius: 10px; padding: 7px 9px; text-align: center;
+    }
 
     .session-dock {
       pointer-events: auto;
@@ -356,6 +361,7 @@
           <button class="pill" data-seats="group">GROUP</button>
         </div>
         <div id="buddy-picker" class="buddy-strip"></div>
+        <div id="group-buddy-note" class="group-note" style="display:none; margin-top:6px;">GROUP seating uses 4shoboiz</div>
       </div>
     </div>
 
@@ -411,7 +417,7 @@
           <option value="OHYUL">OHYUL</option>
           <option value="LOUIS">LOUIS</option>
           <option value="RYUL">RYUL</option>
-          <option value="WOOJIN">WOOJIN</option>          
+          <option value="WOOJIN">WOOJIN</option>
           <option value="GROUP">GROUP</option>
         </select>
         <select id="collection-status-filter">
@@ -489,9 +495,13 @@
       { id: "ohyul", name: "OHYUL", member: "OHYUL", src: "https://i.postimg.cc/ZnKfR9g6/1df2a709-6553-4af0-8b09-02922dacbb34.png" },
       { id: "louis", name: "LOUIS", member: "LOUIS", src: "https://i.postimg.cc/90rGKyKD/fc531014-3509-4986-9d03-f7b8d7b07bd3.png" },
       { id: "ryul", name: "RYUL", member: "RYUL", src: "https://i.postimg.cc/FRFbbMxy/3b3be083-eb23-4283-a275-0966f41711b3.png" },
-      { id: "woojin", name: "WOOJIN", member: "WOOJIN", src: "https://i.postimg.cc/SsQLLBry/59804c83-57ea-4ac4-ad85-770774db61ab.png" },
-      { id: "4shoboiz", name: "4shoboiz", member: "4shoboiz", src: "https://i.postimg.cc/fLbXSxzN/Gemini-Generated-Image-285faebf3e5a95b2.png" }
+      { id: "woojin", name: "WOOJIN", member: "WOOJIN", src: "https://i.postimg.cc/SsQLLBry/59804c83-57ea-4ac4-ad85-770774db61ab.png" }
     ];
+
+    const GROUP_BUDDY_SPRITE = {
+      name: "4shoboiz",
+      src: "https://i.postimg.cc/fLbXSxzN/Gemini-Generated-Image-285faebf3e5a95b2.png"
+    };
 
     const ENVIRONMENTS = {
       backseat_room: {
@@ -500,6 +510,8 @@
         bgUrl: "./assets/rooms/backseat-room.png",
         gradient: "linear-gradient(155deg, #2b323a 0%, #191c22 65%, #111215 100%)",
         overlay: "rgba(18, 20, 26, 0.34)",
+        groupBottom: "18%",
+        groupScale: 1.04,
         seats: {
           solo:  [{ left: "50%", bottom: "18%", scale: 1.05 }],
           duo:   [{ left: "36%", bottom: "18%", scale: 1.0 }, { left: "65%", bottom: "18%", scale: 1.0 }],
@@ -512,6 +524,8 @@
         bgUrl: "./assets/rooms/moonwalkin-room.png",
         gradient: "linear-gradient(160deg, #5c4632 0%, #33241a 70%, #1d140f 100%)",
         overlay: "rgba(44, 24, 16, 0.28)",
+        groupBottom: "16%",
+        groupScale: 1.04,
         seats: {
           solo:  [{ left: "52%", bottom: "16%", scale: 1.05 }],
           duo:   [{ left: "38%", bottom: "16%", scale: 1.0 }, { left: "66%", bottom: "16%", scale: 1.0 }],
@@ -524,6 +538,8 @@
         bgUrl: "./assets/rooms/classic-study-room.png",
         gradient: "linear-gradient(160deg, #4b2421 0%, #2a1815 72%, #18100e 100%)",
         overlay: "rgba(32, 14, 12, 0.32)",
+        groupBottom: "15%",
+        groupScale: 1.04,
         seats: {
           solo:  [{ left: "48%", bottom: "15%", scale: 1.04 }],
           duo:   [{ left: "34%", bottom: "15%", scale: 1.0 }, { left: "62%", bottom: "15%", scale: 1.0 }],
@@ -578,7 +594,7 @@
       version: 1,
       roomId: "backseat_room",
       seating: "duo",
-      buddies: ["ohyul", "louis", "ryul", "Woojin"],
+      buddies: ["ohyul", "louis", "ryul", "woojin"],
       durationMinutes: 25,
       selectedEra: "all",
       rewardMode: "random",
@@ -590,18 +606,31 @@
       timer: { status: "idle", durationSec: 25 * 60, remainingSec: 25 * 60, endTimestamp: null, sessionRewardClaimed: false, snapshot: null }
     };
 
+    function normalizeBuddyIds(list) {
+      const validIds = new Set(BUDDY_ROSTER.map((b) => b.id));
+      const cleaned = (Array.isArray(list) ? list : [])
+        .map((id) => String(id).toLowerCase())
+        .filter((id, idx, arr) => validIds.has(id) && arr.indexOf(id) === idx);
+      for (const b of BUDDY_ROSTER) {
+        if (!cleaned.includes(b.id)) cleaned.push(b.id);
+      }
+      return cleaned;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        return {
+        const merged = {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
           profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
           timer: { ...DEFAULT_STATE.timer, ...(parsed.timer || {}) }
         };
+        merged.buddies = normalizeBuddyIds(merged.buddies);
+        return merged;
       } catch { return structuredClone(DEFAULT_STATE); }
     }
 
@@ -643,10 +672,22 @@
       bgImg.onerror = () => { bgImg.style.opacity = "0"; };
       document.getElementById("room-active-name").textContent = env.name;
 
-      const seats = env.seats[state.seating] || env.seats.solo;
       const layer = document.getElementById("buddy-layer");
       layer.innerHTML = "";
-      seats.slice(0, 3).forEach((seat, idx) => {
+
+      if (state.seating === "group") {
+        const slot = document.createElement("div");
+        slot.className = "buddy-slot";
+        slot.style.setProperty("--seat-left", "50%");
+        slot.style.setProperty("--seat-bottom", env.groupBottom || "16%");
+        slot.style.setProperty("--seat-scale", env.groupScale || 1.04);
+        slot.innerHTML = `<img class="buddy-sprite" src="${GROUP_BUDDY_SPRITE.src}" alt="${GROUP_BUDDY_SPRITE.name}" /><div class="buddy-shadow"></div>`;
+        layer.appendChild(slot);
+        return;
+      }
+
+      const seats = env.seats[state.seating] || env.seats.solo;
+      seats.slice(0, 2).forEach((seat, idx) => {
         const buddy = BUDDY_ROSTER.find((b) => b.id === state.buddies[idx]) || BUDDY_ROSTER[idx % BUDDY_ROSTER.length];
         const slot = document.createElement("div");
         slot.className = "buddy-slot";
@@ -672,19 +713,25 @@
     }
 
     function renderBuddyPicker() {
-      const maxSeats = state.seating === "solo" ? 1 : state.seating === "duo" ? 2 : 3;
+      const isGroup = state.seating === "group";
+      const note = document.getElementById("group-buddy-note");
+      note.style.display = isGroup ? "block" : "none";
+
+      const maxSeats = state.seating === "solo" ? 1 : 2;
       const wrap = document.getElementById("buddy-picker");
       wrap.innerHTML = "";
       BUDDY_ROSTER.forEach((b) => {
-        const seatIdx = state.buddies.slice(0, maxSeats).indexOf(b.id);
+        const seatIdx = isGroup ? -1 : state.buddies.slice(0, maxSeats).indexOf(b.id);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `buddy-card ${seatIdx !== -1 ? "selected" : ""}`;
+        btn.disabled = isGroup;
+        btn.className = `buddy-card ${seatIdx !== -1 ? "selected" : ""} ${isGroup ? "disabled" : ""}`;
         btn.innerHTML = `<img src="${b.src}" alt="${b.name}" /><span>${b.name}${seatIdx !== -1 ? ` · ${seatIdx + 1}` : ""}</span>`;
         btn.onclick = () => {
+          if (isGroup) return;
           const next = state.buddies.filter((id) => id !== b.id);
           next.unshift(b.id);
-          state.buddies = next.slice(0, 3);
+          state.buddies = normalizeBuddyIds(next);
           saveState(); renderBuddyPicker(); renderRoom();
         };
         wrap.appendChild(btn);
@@ -886,8 +933,14 @@
       sel.value = state.selectedEra;
     }
 
+    function syncSeatingChips() {
+      document.querySelectorAll("#seating-chips .pill").forEach((x) => {
+        x.classList.toggle("active", x.dataset.seats === state.seating);
+      });
+    }
+
     function renderAllViews() {
-      populateEras(); renderEnvThumbs(); renderBuddyPicker(); renderRoom(); renderCollection(); renderHistory(); renderProfile();
+      populateEras(); syncSeatingChips(); renderEnvThumbs(); renderBuddyPicker(); renderRoom(); renderCollection(); renderHistory(); renderProfile();
       document.getElementById("setting-sound").checked = state.settings.sound;
       document.getElementById("setting-duplicates").checked = state.settings.allowDuplicates;
       document.getElementById("setting-autohide-locked").checked = state.settings.hideLockedImages;
@@ -910,8 +963,8 @@
     document.getElementById("show-hud-btn").onclick = () => document.body.classList.remove("hud-hidden");
 
     document.querySelectorAll("#seating-chips .pill").forEach((b) => (b.onclick = () => {
-      document.querySelectorAll("#seating-chips .pill").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); state.seating = b.dataset.seats; saveState(); renderBuddyPicker(); renderRoom();
+      state.seating = b.dataset.seats;
+      saveState(); syncSeatingChips(); renderBuddyPicker(); renderRoom();
     }));
 
     document.querySelectorAll("#duration-chips .pill").forEach((b) => (b.onclick = () => {
@@ -970,8 +1023,12 @@
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(r.result), version: 1 }; saveState(); renderAllViews(); }
-        catch { alert("Invalid JSON backup file."); }
+        try {
+          const merged = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(r.result), version: 1 };
+          merged.buddies = normalizeBuddyIds(merged.buddies);
+          state = merged;
+          saveState(); renderAllViews();
+        } catch { alert("Invalid JSON backup file."); }
       };
       r.readAsText(f);
     };
