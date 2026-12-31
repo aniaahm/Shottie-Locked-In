@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOTTIE LOCKED IN — SHOTVILLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%238f3b35' stroke='%232b2019' stroke-width='4'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23fdf6e3' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='32' y='43' font-family='serif' font-size='32' font-weight='bold' fill='%23fdf6e3' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <style>
+    @font-face {
+      font-family: "Cakeshop";
+      src: url("./Cakeshop.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Marola";
+      src: url("./MAROLA__.TTF") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "CoolveticaComp";
+      src: url("./Coolvetica Hv Comp.otf") format("opentype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Coolvetica";
+      src: url("./Coolvetica Rg.otf") format("opentype");
+      font-display: swap;
+    }
+
+    :root {
+      --cream: #fcf5e5;
+      --cream-deep: #f2e5cb;
+      --paper: #fffdf7;
+      --pink: #f6c2cb;
+      --pink-dark: #d97a8c;
+      --butter: #f7df8b;
+      --sky: #b7d7ec;
+      --sky-dark: #4f7e9c;
+      --sage: #b9cfb2;
+      --sage-dark: #4c6b47;
+      --brown: #6e4f3a;
+      --choco: #2d1e17;
+      --cherry: #a43832;
+      --cherry-bright: #c44b44;
+      --ink: #2b1d16;
+      --muted: #6c5344;
+
+      --bg: var(--cream);
+      --panel-bg: var(--paper);
+      --panel-alt: var(--butter);
+      --accent: var(--cherry);
+      --accent-alt: var(--sky-dark);
+      --border: #2b1d16;
+      --shadow-hard: 4px 4px 0px #2b1d16;
+      --shadow-sm: 2px 2px 0px #2b1d16;
+      --room-overlay: rgba(26, 18, 14, 0.2);
+
+      --font-display: "Marola", "CoolveticaComp", "Fredoka", sans-serif;
+      --font-heading: "Instrument Serif", Georgia, serif;
+      --font-body: "Fredoka", "Coolvetica", "Trebuchet MS", sans-serif;
+      --font-hand: "Caveat", "Cakeshop", cursive;
+      --font-pixel: "VT323", monospace;
+    }
+
+    body[data-theme="espresso"] {
+      --bg: #261b15;
+      --panel-bg: #362720;
+      --panel-alt: #4a3529;
+      --ink: #fbf2e1;
+      --muted: #d4bca6;
+      --accent: #d97a8c;
+      --accent-alt: #8fb8d4;
+      --border: #120c09;
+      --shadow-hard: 4px 4px 0px #120c09;
+      --shadow-sm: 2px 2px 0px #120c09;
+    }
+
+    body[data-theme="crimson"] {
+      --bg: #f6e7e4;
+      --panel-bg: #fff8f6;
+      --panel-alt: #f6c2cb;
+      --ink: #2d1414;
+      --muted: #784846;
+      --accent: #8f2323;
+      --accent-alt: #4c6b47;
+      --border: #2d1414;
+      --shadow-hard: 4px 4px 0px #2d1414;
+      --shadow-sm: 2px 2px 0px #2d1414;
+    }
+
+    body[data-theme="sage"] {
+      --bg: #e7efe2;
+      --panel-bg: #fafdf7;
+      --panel-alt: #b9cfb2;
+      --ink: #1e2a1d;
+      --muted: #4b6149;
+      --accent: #3f6340;
+      --accent-alt: #a43832;
+      --border: #1e2a1d;
+      --shadow-hard: 4px 4px 0px #1e2a1d;
+      --shadow-sm: 2px 2px 0px #1e2a1d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: url("./cursor-handsign.png") 12 2, auto;
+    }
+
+    button, a, select, input[type="checkbox"], .room-chip, .buddy-card, .pill, .nav-btn, .cd-item {
+      cursor: url("./cursor-handsign.png") 12 2, pointer;
+    }
+
+    .bg-dots {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--brown) 0.9px, transparent 0.9px);
+      background-size: 16px 16px;
+    }
+    .bg-grid {
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(to right, rgba(110, 79, 58, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(110, 79, 58, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .bg-gingham {
+      background-color: var(--pink);
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.35) 50%, transparent 50%),
+        linear-gradient(rgba(255,255,255,0.35) 50%, transparent 50%);
+      background-size: 22px 22px;
+    }
+    .bg-stripes {
+      background-color: var(--sky);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.32) 10px,
+        rgba(255, 255, 255, 0.32) 20px
+      );
+    }
+
+    .room-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #2b1d16;
+    }
+    .room-fallback {
+      position: absolute;
+      inset: 0;
+      background-color: #3a2920;
+    }
+    .room-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+    .room-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 10px solid var(--choco);
+      box-shadow: inset 0 0 0 3px var(--cream);
+      background-color: var(--room-overlay);
+    }
+
+    #buddy-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .buddy-slot {
+      position: absolute;
+      bottom: var(--seat-bottom, 16%);
+      left: var(--seat-left, 50%);
+      transform: translateX(-50%) scale(var(--seat-scale, 1));
+      transform-origin: bottom center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.35s ease, bottom 0.35s ease, transform 0.25s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .buddy-slot.draggable {
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .buddy-slot.dragging {
+      cursor: grabbing !important;
+      transition: none !important;
+      z-index: 25;
+    }
+    .buddy-name-tag {
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      background-color: var(--butter);
+      color: var(--choco);
+      border: 2px solid var(--choco);
+      padding: 1px 7px;
+      margin-bottom: 4px;
+      box-shadow: 2px 2px 0 var(--choco);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .buddy-slot:hover .buddy-name-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .buddy-sprite {
+      height: clamp(138px, 31vh, 295px);
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 0 rgba(25, 16, 12, 0.35));
+      animation: idleBounce 3.8s ease-in-out infinite;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    .buddy-slot.quad-doll .buddy-sprite {
+      height: clamp(118px, 26vh, 248px);
+    }
+    .buddy-shadow {
+      width: 72%;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background-color: rgba(20, 12, 8, 0.45);
+    }
+    @keyframes idleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: min(1200px, calc(100vw - 32px));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background-color: var(--panel-bg);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-hard);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background-color: var(--cherry);
+      color: var(--cream);
+      border: 2px solid var(--border);
+      font-family: var(--font-pixel);
+      font-size: 1.2rem;
+      transform: rotate(-4deg);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .brand-pill {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--choco);
+      background-color: var(--butter);
+      border: 2px solid var(--choco);
+      padding: 0 7px;
+      transform: rotate(2deg);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-btn {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      background-color: var(--cream);
+      color: var(--choco);
+      border: 2px solid var(--choco);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+    .nav-btn:hover {
+      background-color: var(--butter);
+      transform: translate(-1px, -1px);
+    }
+    .nav-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .prep-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      padding: 84px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.2s ease;
+    }
+    body.hud-hidden .prep-hud { opacity: 0; pointer-events: none; }
+
+    .prep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sticker-panel {
+      pointer-events: auto;
+      position: relative;
+      background-color: var(--panel-bg);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-hard);
+      padding: 12px 13px 13px;
+    }
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 18px;
+      background-color: var(--butter);
+      border: 2px solid var(--choco);
+      opacity: 0.94;
+      pointer-events: none;
+    }
+    .tape.pink { background-color: var(--pink); transform: translateX(-50%) rotate(2.5deg); }
+    .tape.sky { background-color: var(--sky); transform: translateX(-50%) rotate(-1.5deg); }
+
+    .hud-label {
+      font-family: var(--font-pixel);
+      font-size: 1.08rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-dock { width: min(330px, 100%); }
+    .room-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .room-chip {
+      position: relative;
+      border: 2px solid var(--choco);
+      background-color: var(--choco);
+      padding: 0;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .room-chip:hover { transform: scale(1.04) rotate(-1deg); }
+    .room-chip.active {
+      border-color: var(--cherry);
+      box-shadow: 0 0 0 2px var(--butter);
+    }
+    .room-chip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .room-chip span {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 2px 4px;
+      font-family: var(--font-pixel);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background-color: rgba(43, 29, 22, 0.88);
+      text-align: center;
+    }
+
+    .cast-dock { width: min(340px, 100%); }
+    .seat-pills { display: flex; gap: 5px; margin-bottom: 8px; flex-wrap: wrap; }
+    .pill {
+      font-family: var(--font-pixel);
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--choco);
+      background-color: var(--cream);
+      color: var(--choco);
+      padding: 3px 9px;
+      box-shadow: 2px 2px 0 var(--choco);
+      transition: transform 0.1s ease, background-color 0.1s ease;
+    }
+    .pill:hover { background-color: var(--butter); transform: translate(-1px, -1px); }
+    .pill:active { transform: translate(1px, 1px); box-shadow: none; }
+    .pill.active {
+      background-color: var(--pink);
+      color: var(--choco);
+    }
+
+    .buddy-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .buddy-card {
+      border: 2px solid var(--choco);
+      background-color: var(--cream);
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--choco);
+      font-family: var(--font-pixel);
+      font-size: 0.78rem;
+      transition: transform 0.1s ease;
+    }
+    .buddy-card:hover:not(:disabled) { background-color: var(--sky); transform: translateY(-2px); }
+    .buddy-card.selected {
+      background-color: var(--butter);
+      box-shadow: 2px 2px 0 var(--choco);
+    }
+    .buddy-card.disabled { opacity: 0.55; cursor: not-allowed; }
+    .buddy-card img { width: 34px; height: 34px; object-fit: contain; }
+
+    .group-note {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: var(--choco);
+      background-color: var(--sage);
+      border: 2px dashed var(--choco);
+      padding: 4px 8px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .session-dock {
+      pointer-events: auto;
+      position: relative;
+      margin: 0 auto;
+      width: min(860px, 100%);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background-color: var(--panel-bg);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-hard);
+      padding: 12px 16px;
+    }
+    @media (max-width: 820px) {
+      .session-dock { grid-template-columns: 1fr; }
+    }
+
+    .duration-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .custom-mins {
+      width: 62px;
+      padding: 3px 6px;
+      border: 2px solid var(--choco);
+      background-color: var(--paper);
+      color: var(--choco);
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+    }
+    .era-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .era-row select {
+      flex: 1;
+      min-width: 140px;
+      padding: 5px 8px;
+      border: 2px solid var(--choco);
+      background-color: var(--cream);
+      color: var(--choco);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .launch-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .clock-preview {
+      font-family: var(--font-pixel);
+      font-size: 2.3rem;
+      line-height: 1;
+      background-color: var(--choco);
+      color: var(--butter);
+      border: 2px solid var(--choco);
+      padding: 5px 11px;
+      min-width: 96px;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    .btn-start {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      padding: 11px 18px;
+      background-color: var(--cherry);
+      color: #fff;
+      border: 3px solid var(--choco);
+      box-shadow: 3px 3px 0 var(--choco);
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+    .btn-start:hover {
+      background-color: var(--cherry-bright);
+      transform: translate(-1px, -1px);
+    }
+    .btn-start:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      background-color: var(--cream);
+      color: var(--choco);
+      border: 2px solid var(--choco);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { background-color: var(--butter); }
+
+    .hud-peek-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 25;
+      display: none;
+      pointer-events: auto;
+    }
+    body.hud-hidden .hud-peek-btn { display: inline-flex; }
+
+    body.focus-mode .topbar,
+    body.focus-mode .prep-hud,
+    body.focus-mode .hud-peek-btn,
+    body.focus-mode .drawer-layer { display: none !important; }
+
+    .focus-hud {
+      display: none;
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 60;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background-color: var(--choco);
+      color: var(--butter);
+      border: 3px solid var(--cream);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.45);
+    }
+    body.focus-mode .focus-hud { display: flex; }
+    #focus-timer-text {
+      font-family: var(--font-pixel);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+    .focus-hud button {
+      font-family: var(--font-pixel);
+      font-size: 0.95rem;
+      background-color: var(--butter);
+      color: var(--choco);
+      border: 2px solid var(--choco);
+      padding: 3px 9px;
+    }
+
+    .drawer-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 22;
+      padding: 84px 18px 34px;
+      overflow-y: auto;
+      display: none;
+      background-color: rgba(43, 29, 22, 0.58);
+    }
+    .drawer-layer.open { display: block; }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: var(--panel-bg);
+      border: 3px solid var(--border);
+      box-shadow: 7px 7px 0 var(--choco);
+      padding: 22px;
+      position: relative;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed var(--brown);
+    }
+    .sheet-head h2 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .sheet-subtitle {
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    #section-collection { background-color: #fff6e9; }
+    #section-history { background-color: #fcf5e5; }
+    #section-profile { background-color: #f9eaf0; }
+    #section-settings { background-color: #edf4ea; }
+    #section-playlist { background-color: #e8f1f8; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background-color: var(--paper);
+      border: 2px solid var(--choco);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 12px;
+    }
+    .stat-box:nth-child(2) { background-color: var(--butter); transform: rotate(0.6deg); }
+    .stat-box:nth-child(3) { background-color: var(--pink); transform: rotate(-0.5deg); }
+    .stat-box:nth-child(4) { background-color: var(--sky); }
+    .stat-val { font-family: var(--font-pixel); font-size: 1.8rem; line-height: 1; color: var(--choco); }
+    .stat-lbl { font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .toolbar select, .toolbar input, .field-input {
+      padding: 7px 10px;
+      border: 2px solid var(--choco);
+      background-color: #fff;
+      color: var(--choco);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
+    }
+    .pc-card {
+      background-color: #fff;
+      border: 2px solid var(--choco);
+      box-shadow: 3px 3px 0 var(--choco);
+      display: flex;
+      flex-direction: column;
+      padding: 6px;
+      transition: transform 0.14s ease;
+    }
+    .pc-card:hover { transform: translateY(-3px) rotate(-0.8deg); }
+    .pc-art {
+      aspect-ratio: 5 / 7;
+      background-color: var(--cream-deep);
+      border: 2px solid var(--choco);
+      overflow: hidden;
+    }
+    .pc-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pc-locked {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cream-deep);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(110,79,58,0.12) 8px, rgba(110,79,58,0.12) 16px);
+      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 8px;
+    }
+    .pc-meta {
+      padding: 8px 2px 2px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--choco);
+    }
+
+    .history-list { display: flex; flex-direction: column; gap: 9px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 14px;
+      background-color: #fff;
+      border: 2px solid var(--choco);
+      border-left: 8px solid var(--sage-dark);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+    }
+
+    .playlist-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .playlist-layout { grid-template-columns: 1fr; }
+    }
+    .playlist-shelf {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cd-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      background-color: #fff;
+      border: 2px solid var(--choco);
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      width: 100%;
+    }
+    .cd-item:hover { background-color: var(--butter); }
+    .cd-item.active { background-color: var(--pink); }
+    .cd-cover {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border: 2px solid var(--choco);
+      background-color: var(--sky);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-pixel);
+      font-size: 1.1rem;
+    }
+    .cd-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .cd-info strong { display: block; font-size: 0.86rem; color: var(--choco); }
+    .cd-info span { font-size: 0.72rem; color: var(--muted); }
+
+    .playlist-stage {
+      background-color: #fff;
+      border: 2px solid var(--choco);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .song-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background-color: var(--cream);
+      border: 2px solid var(--choco);
+    }
+    .song-row.playing {
+      background-color: var(--butter);
+    }
+    .song-badge {
+      font-family: var(--font-pixel);
+      font-size: 0.85rem;
+      padding: 1px 6px;
+      border: 1.5px solid var(--choco);
+      background-color: var(--sage);
+      color: var(--choco);
+    }
+    .song-badge.link-only { background-color: var(--sky); }
+
+    .mini-embed-frame {
+      width: 100%;
+      border: 2px solid var(--choco);
+      background-color: var(--cream-deep);
+      margin-top: 10px;
+      display: block;
+    }
+
+    .yt-mini-float {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 26;
+      width: 280px;
+      background-color: var(--choco);
+      border: 3px solid var(--choco);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .yt-mini-float.hidden-widget { display: none; }
+    .yt-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background-color: var(--butter);
+      color: var(--choco);
+      border-bottom: 2px solid var(--choco);
+      font-family: var(--font-pixel);
+      font-size: 0.95rem;
+    }
+    .yt-mini-btn {
+      font-family: var(--font-pixel);
+      font-size: 0.85rem;
+      border: 1.5px solid var(--choco);
+      background-color: var(--cream);
+      color: var(--choco);
+      padding: 1px 6px;
+    }
+    .yt-mini-btn:hover { background-color: var(--pink); }
+    .yt-mini-float iframe {
+      width: 100%;
+      height: 158px;
+      border: 0;
+      display: block;
+    }
+    .yt-mini-reopen {
+      position: fixed;
+      left: 20px;
+      bottom: 22px;
+      z-index: 25;
+      display: none;
+      pointer-events: auto;
+    }
+    body.yt-closed .yt-mini-reopen { display: inline-flex; }
+    body.focus-mode .yt-mini-float:not(.hidden-widget) {
+      transform: scale(0.84);
+      transform-origin: bottom left;
+    }
+    body.focus-mode .yt-mini-reopen { display: none !important; }
+
+    .binder-site {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      overflow-y: auto;
+      background-color: var(--cream);
+      color: var(--choco);
+      padding: 0 0 48px;
+    }
+    body.binder-open .binder-site { display: block; }
+    body.binder-open .topbar,
+    body.binder-open .prep-hud,
+    body.binder-open .drawer-layer,
+    body.binder-open .yt-mini-float,
+    body.binder-open .yt-mini-reopen,
+    body.binder-open .hud-peek-btn { display: none !important; }
+
+    .binder-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background-color: var(--pink);
+      border-bottom: 3px solid var(--choco);
+    }
+    .binder-body { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+    .binder-notice {
+      background-color: var(--butter);
+      border: 2px dashed var(--choco);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+    .binder-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .storage-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      max-width: 360px;
+      padding: 12px 16px;
+      background-color: var(--choco);
+      color: var(--butter);
+      border: 2px solid var(--butter);
+      font-family: var(--font-pixel);
+      font-size: 1.05rem;
+      display: none;
+    }
+    .storage-toast.open { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background-color: rgba(25, 16, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background-color: var(--cream);
+      border: 3px solid var(--choco);
+      box-shadow: 7px 7px 0 var(--butter);
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .curated-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 680px) {
+      .topbar { top: 8px; width: calc(100vw - 16px); padding: 7px 10px; }
+      .brand-title { font-size: 0.96rem; }
+      .nav-btn { font-size: 0.72rem; padding: 5px 8px; }
+      .prep-hud { padding: 112px 12px 14px; }
+      .room-dock, .cast-dock { width: 100%; }
+      .yt-mini-float { width: 220px; left: 10px; bottom: 10px; }
+      .buddy-sprite { height: clamp(110px, 24vh, 200px); }
+    }
+  </style>
+</head>
+<body data-theme="warm-cream">
+  <div id="room-stage" class="room-stage">
+    <div id="room-fallback" class="room-fallback"></div>
+    <img id="room-bg-img" class="room-bg-img" alt="Study Room Background" />
+    <div class="room-vignette"></div>
+    <div id="buddy-layer"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <span class="brand-title">SHOTTIE LOCKED IN</span>
+      <span class="brand-pill">shotville</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button class="nav-btn active" data-section="study-room">Study Room</button>
+      <button class="nav-btn" data-section="playlist">Playlist</button>
+      <button class="nav-btn" data-section="collection">Collection</button>
+      <button class="nav-btn" id="open-binder-btn" data-section="binder">Binder</button>
+      <button class="nav-btn" data-section="history">Journal</button>
+      <button class="nav-btn" data-section="profile">Profile</button>
+      <button class="nav-btn" data-section="settings">Settings</button>
+    </nav>
+  </header>
+
+  <div id="prep-hud" class="prep-hud">
+    <div class="prep-row">
+      <div class="sticker-panel room-dock">
+        <div class="tape"></div>
+        <div class="hud-label">
+          <span>★ ROOM SELECT</span>
+          <span id="room-active-name">BACKSEAT ROOM</span>
+        </div>
+        <div id="env-thumbs" class="room-strip"></div>
+      </div>
+
+      <div class="sticker-panel cast-dock">
+        <div class="tape pink"></div>
+        <div class="hud-label">
+          <span>♥ STUDY BUDDIES</span>
+          <span style="display:flex; gap:4px;">
+            <button type="button" id="reset-spots-btn" class="pill" style="font-size:0.78rem; padding:1px 6px;">Reset</button>
+            <button type="button" id="toggle-hud-btn" class="pill" style="font-size:0.78rem; padding:1px 6px;">Peek</button>
+          </span>
+        </div>
+        <div class="seat-pills" id="seating-chips">
+          <button class="pill" data-seats="solo">SOLO</button>
+          <button class="pill active" data-seats="duo">DUO</button>
+          <button class="pill" data-seats="quad">4 DOLLS</button>
+          <button class="pill" data-seats="group">GROUP</button>
+        </div>
+        <div id="buddy-picker" class="buddy-strip"></div>
+        <div id="group-buddy-note" class="group-note" style="display:none;">GROUP seating uses 4shoboiz!</div>
+      </div>
+    </div>
+
+    <div class="session-dock">
+      <div class="tape sky"></div>
+      <div>
+        <div class="hud-label"><span>TIMER LENGTH</span></div>
+        <div class="duration-row" id="duration-chips">
+          <button class="pill active" data-mins="25">25m</button>
+          <button class="pill" data-mins="30">30m</button>
+          <button class="pill" data-mins="45">45m</button>
+          <button class="pill" data-mins="60">60m</button>
+          <button class="pill" data-mins="custom">Custom</button>
+          <input id="custom-duration-input" class="custom-mins" type="number" min="1" max="240" value="50" style="display:none;" aria-label="Custom minutes" />
+        </div>
+      </div>
+
+      <div>
+        <div class="hud-label"><span>ERA &amp; PULL MODE</span></div>
+        <div class="era-row">
+          <select id="era-select" aria-label="Photocard Era"></select>
+          <div id="reward-mode-chips" style="display:flex; gap:5px;">
+            <button class="pill active" data-mode="random">Random</button>
+            <button class="pill" data-mode="curated">Curated</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="launch-cluster">
+        <div id="timer-readout" class="clock-preview">25:00</div>
+        <button id="start-session-btn" class="btn-start" type="button">START!</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="show-hud-btn" class="btn-secondary hud-peek-btn" type="button">Show Controls</button>
+
+  <div id="focus-hud" class="focus-hud">
+    <span id="focus-timer-text">25:00</span>
+    <button id="focus-pause-btn" type="button">Pause</button>
+    <button id="focus-reset-btn" type="button">Reset</button>
+  </div>
+
+  <div id="drawer-layer" class="drawer-layer">
+    <section id="section-playlist" class="sheet bg-stripes" style="display:none;">
+      <div class="sheet-head">
+        <div>
+          <h2>Music Corner <span class="sheet-subtitle">1. MVS &amp; 2. AUDIOS</span></h2>
+        </div>
+        <button class="btn-secondary close-sheet">Back to Room</button>
+      </div>
+
+      <div class="playlist-layout">
+        <div>
+          <div class="hud-label">
+            <span>YOUTUBE SHELF</span>
+            <button id="new-playlist-btn" class="pill" type="button" style="font-size:0.8rem;">+ New Mix</button>
+          </div>
+          <div id="playlist-shelf" class="playlist-shelf"></div>
+        </div>
+
+        <div id="playlist-stage" class="playlist-stage"></div>
+      </div>
+    </section>
+
+    <section id="section-collection" class="sheet bg-grid" style="display:none;">
+      <div class="sheet-head">
+        <h2>Shot Collection <span class="sheet-subtitle">photocard checklist</span></h2>
+        <button class="btn-secondary close-sheet">Back to Room</button>
+      </div>
+      <div class="stats-row" id="collection-stats"></div>
+      <div class="toolbar">
+        <select id="collection-era-filter"></select>
+        <select id="collection-member-filter">
+          <option value="all">All Members</option>
+          <option value="OHYUL">OHYUL</option>
+          <option value="LOUIS">LOUIS</option>
+          <option value="RYUL">RYUL</option>
+          <option value="WOOJIN">WOOJIN</option>
+          <option value="GROUP">GROUP</option>
+        </select>
+        <select id="collection-status-filter">
+          <option value="all">All Cards</option>
+          <option value="unlocked">Unlocked Only</option>
+          <option value="locked">Locked Only</option>
+          <option value="wishlist">Wishlist Only</option>
+        </select>
+        <input id="collection-search" type="text" placeholder="Search card or era..." />
+      </div>
+      <div id="collection-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="section-history" class="sheet bg-dots" style="display:none;">
+      <div class="sheet-head">
+        <h2>Study Journal <span class="sheet-subtitle">logged focus sessions</span></h2>
+        <button class="btn-secondary close-sheet">Back to Room</button>
+      </div>
+      <div class="stats-row" id="history-stats"></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <section id="section-profile" class="sheet bg-gingham" style="max-width:700px; display:none;">
+      <div class="sheet-head">
+        <h2>Student ID <span class="sheet-subtitle">my profile</span></h2>
+        <button class="btn-secondary close-sheet">Back to Room</button>
+      </div>
+      <div style="background-color:#fff; border:2px solid var(--choco); padding:16px; box-shadow:var(--shadow-sm); margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:14px;">
+          <img id="pfp-preview" src="" alt="Profile Picture" style="width:86px; height:86px; object-fit:cover; border:3px solid var(--choco); background-color:var(--cream-deep);" />
+          <div style="flex:1; min-width:200px;">
+            <label for="pfp-input" class="hud-label">PROFILE PHOTO (LOCAL)</label>
+            <input id="pfp-input" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div style="display:grid; gap:12px;">
+          <div>
+            <label for="username-input" class="hud-label">USERNAME</label>
+            <input id="username-input" class="field-input" style="width:100%;" type="text" maxlength="32" />
+          </div>
+          <div>
+            <label for="profile-theme-select" class="hud-label">WORLD THEME</label>
+            <select id="profile-theme-select" class="field-input" style="width:100%;">
+              <option value="warm-cream">Warm Cream &amp; Espresso</option>
+              <option value="espresso">Cozy Espresso Night</option>
+              <option value="crimson">Muted Crimson Parlor</option>
+              <option value="sage">Soft Sage Study</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row" id="profile-stats"></div>
+      <button id="save-profile-btn" class="btn-start" type="button">Save Student ID</button>
+    </section>
+
+    <section id="section-settings" class="sheet" style="max-width:700px; display:none;">
+      <div class="sheet-head">
+        <h2>Settings &amp; Save Data</h2>
+        <button class="btn-secondary close-sheet">Back to Room</button>
+      </div>
+      <div style="display:grid; gap:10px; margin-bottom:18px; background:#fff; border:2px solid var(--choco); padding:14px;">
+        <label style="display:flex; align-items:center; gap:9px;"><input id="setting-sound" type="checkbox" checked /> Play gentle completion chime</label>
+        <label style="display:flex; align-items:center; gap:9px;"><input id="setting-duplicates" type="checkbox" checked /> Allow duplicate photocard pulls</label>
+        <label style="display:flex; align-items:center; gap:9px;"><input id="setting-autohide-locked" type="checkbox" checked /> Keep locked photocard images hidden</label>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:9px;">
+        <button id="export-json-btn" class="btn-secondary" type="button">Export JSON Backup</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          Import JSON Backup
+          <input id="import-json-input" type="file" accept="application/json" style="display:none;" />
+        </label>
+        <button id="reset-data-btn" class="btn-secondary" type="button" style="background-color:#f6c2cb; color:#6b1515;">Reset All Local Data</button>
+      </div>
+    </section>
+  </div>
+
+  <aside id="yt-mini-float" class="yt-mini-float" aria-label="YouTube Study Player">
+    <div class="yt-mini-head">
+      <span id="yt-mini-title">▶ 1. MVS #1</span>
+      <div style="display:flex; gap:4px;">
+        <button id="yt-mini-hide-btn" class="yt-mini-btn" type="button" title="Hide Player">✕</button>
+      </div>
+    </div>
+    <iframe
+      id="yt-mini-iframe"
+      src="https://www.youtube.com/embed/UO40CROuitg?list=PLXTHAJ7NCeIY&rel=0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy"
+      title="YouTube Study Player"
+    ></iframe>
+  </aside>
+  <button id="yt-mini-reopen" class="btn-secondary yt-mini-reopen" type="button">▶ YT Player</button>
+
+  <div id="binder-site" class="binder-site bg-grid" role="region" aria-label="Photocard Binder Mini-Site">
+    <div class="binder-nav">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <button id="binder-back-btn" class="btn-secondary" type="button">← Study Room</button>
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.15rem;">SHOTVILLE BINDER</strong>
+          <span class="brand-pill" style="margin-left:6px;">mini-site</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="binder-tab-owned" class="pill active" type="button">My Binder</button>
+        <button id="binder-tab-catalog" class="pill" type="button">Master Catalogue</button>
+        <button id="binder-tab-wishlist" class="pill" type="button">Wishlist</button>
+      </div>
+    </div>
+    <div class="binder-body">
+      <div class="binder-notice">
+        Local-only storage: your personal collection, custom names, notes, sections, favourites, playlists, and timer progress live in this browser (<code>localStorage</code> + <code>IndexedDB</code>). Export a JSON backup before clearing browser data!
+      </div>
+      <div class="stats-row" id="binder-stats"></div>
+      <div class="toolbar">
+        <select id="binder-era-filter" aria-label="Filter by era"></select>
+        <select id="binder-member-filter" aria-label="Filter by member">
+          <option value="all">All Members</option>
+          <option value="OHYUL">OHYUL</option>
+          <option value="LOUIS">LOUIS</option>
+          <option value="RYUL">RYUL</option>
+          <option value="WOOJIN">WOOJIN</option>
+          <option value="GROUP">GROUP</option>
+        </select>
+        <select id="binder-section-filter" aria-label="Filter by custom section">
+          <option value="all">All Sections</option>
+        </select>
+        <select id="binder-sort" aria-label="Sort cards">
+          <option value="recent">Sort: Recently Unlocked</option>
+          <option value="title">Sort: Title (A–Z)</option>
+          <option value="rarity">Sort: Rarity</option>
+          <option value="fav">Sort: Favourites First</option>
+        </select>
+        <input id="binder-search" type="text" placeholder="Search card, note, section, era..." />
+        <button id="binder-create-section-btn" class="btn-secondary" type="button">+ Section</button>
+      </div>
+      <div id="binder-grid" class="cards-grid"></div>
+    </div>
+  </div>
+
+  <div id="storage-toast" class="storage-toast" role="status" aria-live="polite"></div>
+
+  <div id="reward-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="reward-modal-body"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "shotville_shottie_locked_in_v1";
+    const PLAYLISTS_STORAGE_KEY = "shotville_playlists_yt_v2";
+
+    /* Existing embedded dolls, sprites, and room backgrounds — UNCHANGED */
+    const BUDDY_ROSTER = [
+      { id: "ohyul", name: "OHYUL", member: "OHYUL", src: "https://i.postimg.cc/ZnKfR9g6/1df2a709-6553-4af0-8b09-02922dacbb34.png" },
+      { id: "louis", name: "LOUIS", member: "LOUIS", src: "https://i.postimg.cc/90rGKyKD/fc531014-3509-4986-9d03-f7b8d7b07bd3.png" },
+      { id: "ryul", name: "RYUL", member: "RYUL", src: "https://i.postimg.cc/FRFbbMxy/3b3be083-eb23-4283-a275-0966f41711b3.png" },
+      { id: "woojin", name: "WOOJIN", member: "WOOJIN", src: "https://i.postimg.cc/SsQLLBry/59804c83-57ea-4ac4-ad85-770774db61ab.png" }
+    ];
+
+    const GROUP_BUDDY_SPRITE = {
+      name: "4shoboiz",
+      src: "https://i.postimg.cc/fLbXSxzN/Gemini-Generated-Image-285faebf3e5a95b2.png"
+    };
+
+    const ENVIRONMENTS = {
+      moonwalkin: {
+        id: "moonwalkin",
+        name: "MOONWALKIN ROOM",
+        bgUrl: "https://i.postimg.cc/DwFndG08/Moonwalkin.jpg",
+        overlay: "rgba(44, 24, 16, 0.2)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "52%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "38%", bottom: "16%", scale: 1.0 }, { left: "66%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      saucin: {
+        id: "saucin",
+        name: "SAUCIN ROOM",
+        bgUrl: "https://i.postimg.cc/y8PBfN3w/Saucin.jpg",
+        overlay: "rgba(40, 14, 12, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      facetime: {
+        id: "facetime",
+        name: "FACETIME ROOM",
+        bgUrl: "https://i.postimg.cc/4xZsbcyg/Facetime.jpg",
+        overlay: "rgba(18, 24, 34, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      backseat: {
+        id: "backseat",
+        name: "BACKSEAT ROOM",
+        bgUrl: "https://i.postimg.cc/m27THjbm/Backseat.jpg",
+        overlay: "rgba(18, 20, 26, 0.24)",
+        groupBottom: "18%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "18%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "18%", scale: 1.0 }, { left: "65%", bottom: "18%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "18%", scale: 0.92 },
+            { left: "40%", bottom: "18%", scale: 0.92 },
+            { left: "60%", bottom: "18%", scale: 0.92 },
+            { left: "80%", bottom: "18%", scale: 0.92 }
+          ]
+        }
+      },
+      moya: {
+        id: "moya",
+        name: "MOYA ROOM",
+        bgUrl: "https://i.postimg.cc/zGj5dfHp/Moya.jpg",
+        overlay: "rgba(28, 20, 28, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      foursho_4sho: {
+        id: "foursho_4sho",
+        name: "4SHO 4SHO ROOM",
+        bgUrl: "https://i.postimg.cc/bY7zrWjm/4SHO-4SHO.jpg",
+        overlay: "rgba(30, 22, 14, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      masterpiece: {
+        id: "masterpiece",
+        name: "MASTERPIECE ROOM",
+        bgUrl: "https://i.postimg.cc/Y9Jw4GTp/Masterpiece.jpg",
+        overlay: "rgba(26, 20, 14, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      bananas: {
+        id: "bananas",
+        name: "BANANAS ROOM",
+        bgUrl: "https://i.postimg.cc/4xZsbcyR/Bananas.jpg",
+        overlay: "rgba(38, 30, 10, 0.2)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      },
+      beep_beep: {
+        id: "beep_beep",
+        name: "BEEP BEEP ROOM",
+        bgUrl: "https://i.postimg.cc/NjYB7XFt/Beep-Beep.jpg",
+        overlay: "rgba(14, 24, 26, 0.22)",
+        groupBottom: "16%",
+        groupScale: 1.04,
+        seats: {
+          solo: [{ left: "50%", bottom: "16%", scale: 1.05 }],
+          duo:  [{ left: "36%", bottom: "16%", scale: 1.0 }, { left: "65%", bottom: "16%", scale: 1.0 }],
+          quad: [
+            { left: "20%", bottom: "16%", scale: 0.92 },
+            { left: "40%", bottom: "16%", scale: 0.92 },
+            { left: "60%", bottom: "16%", scale: 0.92 },
+            { left: "80%", bottom: "16%", scale: 0.92 }
+          ]
+        }
+      }
+    };
+
+    const packImages = {
+      shot_callers: { title: "SHOT CALLERS", cards: [], random: [] },
+      swish: { title: "S.W.I.S.H.", cards: [], random: [] },
+      training_day: { title: "TRAINING DAY", cards: [], random: [] },
+      "4shoville": { title: "4SHOVILLE", cards: [], random: [] },
+      "4shoboiz_mixtape": { title: "4SHOBOIZ MIXTAPE", cards: [], random: [] },
+      moonwalkin: { title: "MOONWALKIN", cards: [], random: [] },
+      backseat: { title: "BACKSEAT", cards: [], random: [] },
+      mystery: { title: "MYSTERY", cards: [], random: [] }
+    };
+
+    const MV_URLS = [
+      "https://www.youtube.com/watch?v=UO40CROuitg&list=PLXTHAJ7NCeIY&index=1",
+      "https://www.youtube.com/watch?v=mBT-3elFEB8&list=PLXTHAJ7NCeIY&index=2",
+      "https://www.youtube.com/watch?v=xWNIrOTJ6VA&list=PLXTHAJ7NCeIY&index=3",
+      "https://www.youtube.com/watch?v=Cu6JU-kNmOU&list=PLXTHAJ7NCeIY&index=4",
+      "https://www.youtube.com/watch?v=HJgdT15UT4k&list=PLXTHAJ7NCeIY&index=5",
+      "https://www.youtube.com/watch?v=GFRu5ea_klk&list=PLXTHAJ7NCeIY&index=6",
+      "https://www.youtube.com/watch?v=V5tRwughjgU&list=PLXTHAJ7NCeIY&index=7",
+      "https://www.youtube.com/watch?v=UvdsWrRTt-M&list=PLXTHAJ7NCeIY&index=8",
+      "https://www.youtube.com/watch?v=8w6M-RVj1z0&list=PLXTHAJ7NCeIY&index=9",
+      "https://www.youtube.com/watch?v=xRLg5YLCxuI&list=PLXTHAJ7NCeIY&index=10",
+      "https://www.youtube.com/watch?v=2-B4MdfuWkE&list=PLXTHAJ7NCeIY&index=11",
+      "https://www.youtube.com/watch?v=XdujOljuyNw&list=PLXTHAJ7NCeIY&index=12",
+      "https://www.youtube.com/watch?v=Q1sE699jthg&list=PLXTHAJ7NCeIY&index=13"
+    ];
+
+    const AUDIO_URLS = [
+      "https://www.youtube.com/watch?v=txJ0khveuJI&list=PLd1TZ1o_usDU&index=1",
+      "https://www.youtube.com/watch?v=H5O5TKumLwc&list=PLd1TZ1o_usDU&index=2",
+      "https://www.youtube.com/watch?v=aFFf203Klig&list=PLd1TZ1o_usDU&index=3",
+      "https://www.youtube.com/watch?v=1kcOvEtdFt4&list=PLd1TZ1o_usDU&index=4",
+      "https://www.youtube.com/watch?v=jOPyzs69N7U&list=PLd1TZ1o_usDU&index=5",
+      "https://www.youtube.com/watch?v=5NoVzjDuVvg&list=PLd1TZ1o_usDU&index=6",
+      "https://www.youtube.com/watch?v=Zl-LzXzy4vc&list=PLd1TZ1o_usDU&index=7",
+      "https://www.youtube.com/watch?v=qKtVcH37Ihs&list=PLd1TZ1o_usDU&index=8",
+      "https://www.youtube.com/watch?v=Xs8JrAhxLBk&list=PLd1TZ1o_usDU&index=9",
+      "https://www.youtube.com/watch?v=9kvTYChGqdk&list=PLd1TZ1o_usDU&index=10",
+      "https://www.youtube.com/watch?v=UiWzYvtDGqU&list=PLd1TZ1o_usDU&index=11",
+      "https://www.youtube.com/watch?v=Bh53A8O2RYc&list=PLd1TZ1o_usDU&index=12",
+      "https://www.youtube.com/watch?v=8f4umD3XwGM&list=PLd1TZ1o_usDU&index=13",
+      "https://www.youtube.com/watch?v=eq0VrfBw4CM&list=PLd1TZ1o_usDU&index=14",
+      "https://www.youtube.com/watch?v=HalheGAp29s&list=PLd1TZ1o_usDU&index=15",
+      "https://www.youtube.com/watch?v=fJeF4IMESqw&list=PLd1TZ1o_usDU&index=16",
+      "https://www.youtube.com/watch?v=TZBp793-Ulg&list=PLd1TZ1o_usDU&index=17",
+      "https://www.youtube.com/watch?v=2eNtRhy2efk&list=PLd1TZ1o_usDU&index=18",
+      "https://www.youtube.com/watch?v=was7cPFLhuQ&list=PLd1TZ1o_usDU&index=19",
+      "https://www.youtube.com/watch?v=TLJXe1jhFDw&list=PLd1TZ1o_usDU&index=20",
+      "https://www.youtube.com/watch?v=zOgfFtZ5QBY&list=PLd1TZ1o_usDU&index=21",
+      "https://www.youtube.com/watch?v=wANaO5pbjfY&list=PLd1TZ1o_usDU&index=22",
+      "https://www.youtube.com/watch?v=9I8aEyfyl_I&list=PLd1TZ1o_usDU&index=23",
+      "https://www.youtube.com/watch?v=3IfOZT4dOWM&list=PLd1TZ1o_usDU&index=24",
+      "https://www.youtube.com/watch?v=LSXiFgGlmDw&list=PLd1TZ1o_usDU&index=25",
+      "https://www.youtube.com/watch?v=1Ya1Tp3vm7k&list=PLd1TZ1o_usDU&index=26",
+      "https://www.youtube.com/watch?v=XWSNhIENE_Q&list=PLd1TZ1o_usDU&index=27",
+      "https://www.youtube.com/watch?v=DEl-ARI3Y7g&list=PLd1TZ1o_usDU&index=28",
+      "https://www.youtube.com/watch?v=e1idohYV0JQ&list=PLd1TZ1o_usDU&index=29",
+      "https://www.youtube.com/watch?v=_yTf8YsSSbc&list=PLd1TZ1o_usDU&index=30",
+      "https://www.youtube.com/watch?v=iZPl_iSOoQI&list=PLd1TZ1o_usDU&index=31",
+      "https://www.youtube.com/watch?v=IeXIBTMkLS4&list=PLd1TZ1o_usDU&index=32",
+      "https://www.youtube.com/watch?v=jGtel4Eg61U&list=PLd1TZ1o_usDU&index=33",
+      "https://www.youtube.com/watch?v=t1iAPUMKrj8&list=PLd1TZ1o_usDU&index=34"
+    ];
+
+    function parseYouTubeUrl(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        const v = u.searchParams.get("v") || (u.hostname === "youtu.be" ? u.pathname.replace("/", "") : "");
+        const list = u.searchParams.get("list") || "";
+        if (!v) return null;
+        return { v, list };
+      } catch {
+        return null;
+      }
+    }
+
+    function toYouTubeEmbedUrl(url) {
+      const parsed = parseYouTubeUrl(url);
+      if (!parsed) return "";
+      const listParam = parsed.list ? `&list=${encodeURIComponent(parsed.list)}` : "";
+      return `https://www.youtube.com/embed/${encodeURIComponent(parsed.v)}?rel=0${listParam}`;
+    }
+
+    const DEFAULT_PLAYLISTS = [
+      {
+        id: "pl_mvs",
+        name: "1. MVS",
+        cover: "MV",
+        songs: MV_URLS.map((url, idx) => ({
+          id: `mv_${idx + 1}`,
+          title: `MV #${idx + 1}`,
+          artist: "YouTube MVS",
+          url
+        }))
+      },
+      {
+        id: "pl_audios",
+        name: "2. AUDIOS",
+        cover: "AU",
+        songs: AUDIO_URLS.map((url, idx) => ({
+          id: `audio_${idx + 1}`,
+          title: `Audio #${idx + 1}`,
+          artist: "YouTube AUDIOS",
+          url
+        }))
+      }
+    ];
+
+    const ProfileDB = (() => {
+      const DB_NAME = "shotville_pfp_db", STORE = "pfp";
+      const open = () => new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+      return {
+        async savePfp(dataUrl) {
+          const db = await open();
+          return new Promise((res, rej) => {
+            const tx = db.transaction(STORE, "readwrite");
+            tx.objectStore(STORE).put(dataUrl, "avatar");
+            tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+          });
+        },
+        async loadPfp() {
+          try {
+            const db = await open();
+            return await new Promise((res) => {
+              const tx = db.transaction(STORE, "readonly");
+              const req = tx.objectStore(STORE).get("avatar");
+              req.onsuccess = () => res(req.result || "");
+              req.onerror = () => res("");
+            });
+          } catch { return ""; }
+        }
+      };
+    })();
+
+    const DEFAULT_STATE = {
+      version: 2,
+      roomId: "backseat",
+      seating: "duo",
+      buddies: ["ohyul", "louis", "ryul", "woojin"],
+      seatOffsets: {},
+      durationMinutes: 25,
+      selectedEra: "all",
+      rewardMode: "random",
+      collection: {},
+      wishlist: [],
+      history: [],
+      profile: { username: "SHOTTIE", theme: "warm-cream" },
+      settings: { sound: true, allowDuplicates: true, hideLockedImages: true, ytHidden: false },
+      timer: {
+        status: "idle",
+        durationSec: 25 * 60,
+        remainingSec: 25 * 60,
+        endTimestamp: null,
+        lastSavedAt: null,
+        sessionRewardClaimed: false,
+        snapshot: null
+      },
+      nowPlaying: {
+        playlistId: "pl_mvs",
+        songId: "mv_1",
+        title: "1. MVS · MV #1",
+        url: MV_URLS[0]
+      }
+    };
+
+    function normalizeBuddyIds(list) {
+      const validIds = new Set(BUDDY_ROSTER.map((b) => b.id));
+      const cleaned = (Array.isArray(list) ? list : [])
+        .map((id) => String(id).toLowerCase())
+        .filter((id, idx, arr) => validIds.has(id) && arr.indexOf(id) === idx);
+      for (const b of BUDDY_ROSTER) {
+        if (!cleaned.includes(b.id)) cleaned.push(b.id);
+      }
+      return cleaned;
+    }
+
+    function normalizeRoomId(roomId) {
+      if (ENVIRONMENTS[roomId]) return roomId;
+      if (roomId === "backseat_room") return "backseat";
+      return "backseat";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          seatOffsets: { ...(parsed.seatOffsets || {}) },
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          timer: { ...DEFAULT_STATE.timer, ...(parsed.timer || {}) },
+          nowPlaying: { ...DEFAULT_STATE.nowPlaying, ...(parsed.nowPlaying || {}) }
+        };
+        merged.roomId = normalizeRoomId(merged.roomId);
+        merged.buddies = normalizeBuddyIds(merged.buddies);
+        if (!["solo", "duo", "quad", "group"].includes(merged.seating)) merged.seating = "duo";
+        return merged;
+      } catch { return structuredClone(DEFAULT_STATE); }
+    }
+
+    let state = loadState();
+
+    function showStorageToast(msg) {
+      const el = document.getElementById("storage-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("open");
+      clearTimeout(showStorageToast._t);
+      showStorageToast._t = setTimeout(() => el.classList.remove("open"), 4200);
+    }
+
+    function saveState() {
+      try {
+        state.timer.lastSavedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        console.warn("Storage save failed:", err);
+        showStorageToast("Storage quota reached. Export a JSON backup to protect progress.");
+        return false;
+      }
+    }
+
+    function getSeatCoord(env, key, idx, fallback) {
+      const saved = state.seatOffsets?.[env.id]?.[key]?.[idx];
+      return saved ? { ...fallback, ...saved } : fallback;
+    }
+
+    function saveSeatCoord(envId, key, idx, leftPct, bottomPct) {
+      state.seatOffsets ??= {};
+      state.seatOffsets[envId] ??= {};
+      state.seatOffsets[envId][key] ??= [];
+      state.seatOffsets[envId][key][idx] = {
+        left: `${leftPct.toFixed(1)}%`,
+        bottom: `${bottomPct.toFixed(1)}%`
+      };
+      saveState();
+    }
+
+    function applySeatStyle(slot, coord) {
+      slot.style.setProperty("--seat-left", coord.left);
+      slot.style.setProperty("--seat-bottom", coord.bottom);
+      if (coord.scale !== undefined) {
+        slot.style.setProperty("--seat-scale", String(coord.scale));
+      }
+    }
+
+    function attachDollDrag(slot, envId, key, idx) {
+      slot.classList.add("draggable");
+      slot.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (document.body.classList.contains("focus-mode")) return;
+        e.preventDefault();
+        const stage = document.getElementById("room-stage");
+        if (!stage) return;
+        const stageRect = stage.getBoundingClientRect();
+        slot.setPointerCapture(e.pointerId);
+        slot.classList.add("dragging");
+        let latestLeft = null;
+        let latestBottom = null;
+        const onMove = (ev) => {
+          const leftPct = Math.min(92, Math.max(8, ((ev.clientX - stageRect.left) / stageRect.width) * 100));
+          const bottomPct = Math.min(72, Math.max(4, ((stageRect.bottom - ev.clientY) / stageRect.height) * 100));
+          latestLeft = leftPct;
+          latestBottom = bottomPct;
+          slot.style.setProperty("--seat-left", `${leftPct.toFixed(1)}%`);
+          slot.style.setProperty("--seat-bottom", `${bottomPct.toFixed(1)}%`);
+        };
+        const finishDrag = () => {
+          slot.classList.remove("dragging");
+          slot.removeEventListener("pointermove", onMove);
+          slot.removeEventListener("pointerup", finishDrag);
+          slot.removeEventListener("pointercancel", finishDrag);
+          if (latestLeft !== null && latestBottom !== null) {
+            saveSeatCoord(envId, key, idx, latestLeft, latestBottom);
+          }
+        };
+        slot.addEventListener("pointermove", onMove);
+        slot.addEventListener("pointerup", finishDrag);
+        slot.addEventListener("pointercancel", finishDrag);
+      });
+    }
+
+    const MASTER_CATALOG = [
+      { id: "sc-ohyul-01", eraKey: "shot_callers", eraTitle: "SHOT CALLERS", pool: "cards", member: "OHYUL", duo: null, category: "Album PC", section: "LNGSHOT", subsection: "Shot Callers Era", rarity: "common", label: "OHYUL — Shot Callers #1", description: "Official Shot Callers concept photocard.", url: "" },
+      { id: "sc-louis-01", eraKey: "shot_callers", eraTitle: "SHOT CALLERS", pool: "cards", member: "LOUIS", duo: null, category: "Album PC", section: "LNGSHOT", subsection: "Shot Callers Era", rarity: "common", label: "LOUIS — Shot Callers #1", description: "Official Shot Callers concept photocard.", url: "" },
+      { id: "sc-ryul-01", eraKey: "shot_callers", eraTitle: "SHOT CALLERS", pool: "cards", member: "RYUL", duo: null, category: "Album PC", section: "LNGSHOT", subsection: "Shot Callers Era", rarity: "rare", label: "RYUL — Shot Callers #1", description: "Official Shot Callers concept photocard.", url: "" },
+      { id: "sc-woojin-01", eraKey: "shot_callers", eraTitle: "SHOT CALLERS", pool: "cards", member: "WOOJIN", duo: null, category: "Album PC", section: "LNGSHOT", subsection: "Shot Callers Era", rarity: "rare", label: "WOOJIN — Shot Callers #1", description: "Official Shot Callers concept photocard.", url: "" },
+      { id: "sw-group-01", eraKey: "swish", eraTitle: "S.W.I.S.H.", pool: "random", member: "GROUP", duo: null, category: "Special PC", section: "LNGSHOT", subsection: "S.W.I.S.H. Special", rarity: "epic", label: "4SHOBOIZ — S.W.I.S.H. SP", description: "Special pull from S.W.I.S.H. era.", url: "" },
+      { id: "td-duo-01", eraKey: "training_day", eraTitle: "TRAINING DAY", pool: "cards", member: "GROUP", duo: "OHYUL + LOUIS", category: "Unit PC", section: "LNGSHOT", subsection: "Training Day", rarity: "rare", label: "OHYUL & LOUIS — Training Day", description: "Unit photocard from Training Day.", url: "" },
+      { id: "mw-group-01", eraKey: "moonwalkin", eraTitle: "MOONWALKIN", pool: "random", member: "GROUP", duo: null, category: "Special PC", section: "LNGSHOT", subsection: "Moonwalkin", rarity: "legendary", label: "4SHOBOIZ — Moonwalkin SP", description: "Special Moonwalkin era photocard.", url: "" },
+      { id: "bs-group-01", eraKey: "backseat", eraTitle: "BACKSEAT", pool: "cards", member: "GROUP", duo: null, category: "Album PC", section: "LNGSHOT", subsection: "Backseat", rarity: "common", label: "4SHOBOIZ — Backseat", description: "Backseat room photocard.", url: "" }
+    ];
+
+    function buildCatalog() {
+      const explicit = MASTER_CATALOG.filter((c) => Boolean(c.url));
+      if (explicit.length) return explicit.map((c) => ({ ...c }));
+      const out = [];
+      Object.entries(packImages).forEach(([eraKey, eraObj]) => {
+        const title = eraObj.title || eraKey.toUpperCase();
+        (eraObj.cards || []).forEach((url, idx) => {
+          if (!url) return;
+          out.push({
+            id: `${eraKey}:cards:${idx}`, eraKey, eraTitle: title, pool: "cards",
+            member: "GROUP", duo: null, category: "Album PC", section: title,
+            subsection: "Standard", rarity: "common", label: `${title} #${idx + 1}`,
+            description: "Predefined era photocard.", url
+          });
+        });
+        (eraObj.random || []).forEach((url, idx) => {
+          if (!url) return;
+          out.push({
+            id: `${eraKey}:random:${idx}`, eraKey, eraTitle: title, pool: "random",
+            member: "GROUP", duo: null, category: "Special PC", section: title,
+            subsection: "Special", rarity: "rare", label: `${title} SP #${idx + 1}`,
+            description: "Predefined special photocard.", url
+          });
+        });
+      });
+      return out;
+    }
+
+    const getEligibleCards = (eraKey = state.selectedEra) => {
+      const cat = buildCatalog();
+      return eraKey === "all" ? cat : cat.filter((c) => c.eraKey === eraKey);
+    };
+
+    function ensureBinderState() {
+      state.binder = {
+        customSections: Array.isArray(state.binder?.customSections) ? state.binder.customSections : ["Bias Wrecker", "Desk Display"],
+        entries: (state.binder?.entries && typeof state.binder.entries === "object") ? state.binder.entries : {},
+        removedIds: Array.isArray(state.binder?.removedIds) ? state.binder.removedIds : []
+      };
+      state.claimedSessionIds = Array.isArray(state.claimedSessionIds) ? state.claimedSessionIds : [];
+      Object.entries(state.collection || {}).forEach(([cardId, info]) => {
+        if (!state.binder.entries[cardId]) {
+          state.binder.entries[cardId] = {
+            customName: "", notes: "", customSection: "", customSubsection: "",
+            favorite: false, count: info?.count || 1, unlockedAt: info?.unlockedAt || new Date().toISOString()
+          };
+        }
+      });
+    }
+    ensureBinderState();
+
+    /* =====================================================================
+       YOUTUBE MUSIC CORNER (1. MVS & 2. AUDIOS)
+       ===================================================================== */
+    function loadPlaylists() {
+      try {
+        const raw = localStorage.getItem(PLAYLISTS_STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_PLAYLISTS);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_PLAYLISTS);
+      } catch {
+        return structuredClone(DEFAULT_PLAYLISTS);
+      }
+    }
+    let playlists = loadPlaylists();
+    let activePlaylistId = state.nowPlaying?.playlistId || playlists[0]?.id || "pl_mvs";
+
+    function savePlaylists() {
+      try { localStorage.setItem(PLAYLISTS_STORAGE_KEY, JSON.stringify(playlists)); }
+      catch { showStorageToast("Could not save playlists (storage full)."); }
+    }
+
+    function syncMiniYouTubePlayer() {
+      const floatEl = document.getElementById("yt-mini-float");
+      const iframe = document.getElementById("yt-mini-iframe");
+      const titleEl = document.getElementById("yt-mini-title");
+      if (!floatEl || !iframe) return;
+
+      const hidden = Boolean(state.settings?.ytHidden);
+      document.body.classList.toggle("yt-closed", hidden);
+      floatEl.classList.toggle("hidden-widget", hidden);
+
+      const np = state.nowPlaying || DEFAULT_STATE.nowPlaying;
+      if (titleEl) titleEl.textContent = `▶ ${np.title || "YouTube"}`;
+      const embedUrl = toYouTubeEmbedUrl(np.url);
+      if (hidden) {
+        iframe.src = "about:blank";
+      } else if (embedUrl && iframe.src !== embedUrl) {
+        iframe.src = embedUrl;
+      }
+    }
+
+    function playSong(playlist, song) {
+      state.nowPlaying = {
+        playlistId: playlist.id,
+        songId: song.id,
+        title: `${playlist.name} · ${song.title}`,
+        url: song.url
+      };
+      state.settings.ytHidden = false;
+      saveState();
+      syncMiniYouTubePlayer();
+      const stageEmbed = document.getElementById("pl-active-embed");
+      const embedUrl = toYouTubeEmbedUrl(song.url);
+      if (stageEmbed && embedUrl) stageEmbed.src = embedUrl;
+      renderPlaylistSection();
+    }
+
+    function renderPlaylistSection() {
+      const shelf = document.getElementById("playlist-shelf");
+      const stage = document.getElementById("playlist-stage");
+      if (!shelf || !stage) return;
+
+      shelf.innerHTML = "";
+      playlists.forEach((pl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cd-item ${pl.id === activePlaylistId ? "active" : ""}`;
+        btn.innerHTML = `
+          <div class="cd-cover">${pl.cover || "YT"}</div>
+          <div class="cd-info">
+            <strong>${pl.name}</strong>
+            <span>${pl.songs.length} track${pl.songs.length === 1 ? "" : "s"}</span>
+          </div>
+        `;
+        btn.onclick = () => { activePlaylistId = pl.id; renderPlaylistSection(); };
+        shelf.appendChild(btn);
+      });
+
+      const current = playlists.find((p) => p.id === activePlaylistId) || playlists[0];
+      if (!current) {
+        stage.innerHTML = `<p style="color:var(--muted);">Create a playlist to start collecting YouTube tracks.</p>`;
+        return;
+      }
+
+      const activeSong = current.songs.find((s) => s.id === state.nowPlaying?.songId) || current.songs[0];
+      const embedSrc = activeSong ? toYouTubeEmbedUrl(activeSong.url) : "";
+
+      stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.35rem;">${current.name}</h3>
+            <span style="font-family:var(--font-hand); font-size:1.1rem; color:var(--muted);">${current.songs.length} YouTube links</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="pl-add-song-btn">+ Add YT Link</button>
+            <button type="button" class="btn-secondary" id="pl-del-btn" style="background:#f6c2cb;">Delete</button>
+          </div>
+        </div>
+        ${embedSrc ? `<iframe class="mini-embed-frame" id="pl-active-embed" src="${embedSrc}" height="240" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="YouTube Playlist Player"></iframe>` : ""}
+        <div class="song-list" id="pl-song-list"></div>
+      `;
+
+      const listEl = document.getElementById("pl-song-list");
+      if (!current.songs.length) {
+        listEl.innerHTML = `<div style="padding:18px; text-align:center; border:2px dashed var(--brown); background:var(--cream); font-family:var(--font-hand); font-size:1.2rem;">Empty shelf! Click "+ Add YT Link" to add a YouTube URL.</div>`;
+      } else {
+        current.songs.forEach((song) => {
+          const isPlaying = state.nowPlaying?.songId === song.id;
+          const row = document.createElement("div");
+          row.className = `song-row ${isPlaying ? "playing" : ""}`;
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <strong style="font-size:0.86rem;">${song.title}</strong>
+              <div style="font-size:0.74rem; color:var(--muted);">${song.artist || "YouTube"}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="song-badge">${isPlaying ? "PLAYING" : "YOUTUBE"}</span>
+              <button type="button" class="pill play-song-btn" style="font-size:0.8rem;">Play</button>
+              <a href="${song.url}" target="_blank" rel="noopener noreferrer" class="pill" style="text-decoration:none; font-size:0.8rem;">Open ↗</a>
+              <button type="button" class="pill rm-song-btn" style="font-size:0.8rem; background:#f6c2cb;">✕</button>
+            </div>
+          `;
+          row.querySelector(".play-song-btn").onclick = () => playSong(current, song);
+          row.querySelector(".rm-song-btn").onclick = () => {
+            current.songs = current.songs.filter((s) => s.id !== song.id);
+            savePlaylists();
+            renderPlaylistSection();
+          };
+          listEl.appendChild(row);
+        });
+      }
+
+      document.getElementById("pl-add-song-btn").onclick = () => {
+        const title = prompt("Track title:");
+        if (!title || !title.trim()) return;
+        const url = prompt("YouTube watch URL:", "");
+        if (!url || !toYouTubeEmbedUrl(url.trim())) return alert("Please enter a valid YouTube watch URL.");
+        current.songs.push({
+          id: `yt_${Date.now()}`,
+          title: title.trim(),
+          artist: current.name,
+          url: url.trim()
+        });
+        savePlaylists();
+        renderPlaylistSection();
+      };
+      document.getElementById("pl-del-btn").onclick = () => {
+        if (playlists.length <= 1) return alert("Keep at least one playlist on your shelf!");
+        if (!confirm(`Delete "${current.name}"?`)) return;
+        playlists = playlists.filter((p) => p.id !== current.id);
+        activePlaylistId = playlists[0]?.id || null;
+        savePlaylists();
+        renderPlaylistSection();
+      };
+    }
+
+    document.getElementById("new-playlist-btn")?.addEventListener("click", () => {
+      const name = prompt("New YouTube mix name:");
+      if (!name || !name.trim()) return;
+      const pl = { id: `pl_${Date.now()}`, name: name.trim(), cover: "YT", songs: [] };
+      playlists.push(pl);
+      activePlaylistId = pl.id;
+      savePlaylists();
+      renderPlaylistSection();
+    });
+
+    document.getElementById("yt-mini-hide-btn")?.addEventListener("click", () => {
+      state.settings.ytHidden = true;
+      saveState();
+      syncMiniYouTubePlayer();
+    });
+    document.getElementById("yt-mini-reopen")?.addEventListener("click", () => {
+      state.settings.ytHidden = false;
+      saveState();
+      syncMiniYouTubePlayer();
+    });
+
+    /* =====================================================================
+       RENDER ROOM & 4-DOLL GROUP BUDDIES
+       ===================================================================== */
+    function renderRoom() {
+      const env = ENVIRONMENTS[state.roomId] || ENVIRONMENTS.backseat;
+      const stage = document.getElementById("room-stage");
+      const bgImg = document.getElementById("room-bg-img");
+      stage.style.setProperty("--room-overlay", env.overlay);
+      bgImg.src = env.bgUrl;
+      bgImg.style.opacity = "1";
+      bgImg.onerror = () => { bgImg.style.opacity = "0"; };
+      document.getElementById("room-active-name").textContent = env.name;
+
+      const layer = document.getElementById("buddy-layer");
+      layer.innerHTML = "";
+
+      if (state.seating === "group") {
+        const slot = document.createElement("div");
+        slot.className = "buddy-slot";
+        const coord = getSeatCoord(env, "group", 0, {
+          left: "50%", bottom: env.groupBottom || "16%", scale: env.groupScale || 1.04
+        });
+        applySeatStyle(slot, coord);
+        slot.innerHTML = `<div class="buddy-name-tag">${GROUP_BUDDY_SPRITE.name}</div><img class="buddy-sprite" src="${GROUP_BUDDY_SPRITE.src}" alt="${GROUP_BUDDY_SPRITE.name}" draggable="false" /><div class="buddy-shadow"></div>`;
+        attachDollDrag(slot, env.id, "group", 0);
+        layer.appendChild(slot);
+        return;
+      }
+
+      if (state.seating === "quad") {
+        const quadSeats = env.seats.quad || [
+          { left: "20%", bottom: "16%", scale: 0.92 },
+          { left: "40%", bottom: "16%", scale: 0.92 },
+          { left: "60%", bottom: "16%", scale: 0.92 },
+          { left: "80%", bottom: "16%", scale: 0.92 }
+        ];
+        const orderedBuddies = normalizeBuddyIds(state.buddies);
+        orderedBuddies.slice(0, 4).forEach((buddy, idx) => {
+          const bObj = BUDDY_ROSTER.find((x) => x.id === buddy) || BUDDY_ROSTER[idx];
+          const slot = document.createElement("div");
+          slot.className = "buddy-slot quad-doll";
+          const coord = getSeatCoord(env, "quad", idx, quadSeats[idx]);
+          applySeatStyle(slot, coord);
+          slot.innerHTML = `<div class="buddy-name-tag">${bObj.name}</div><img class="buddy-sprite" src="${bObj.src}" alt="${bObj.name}" style="animation-delay:${idx * 0.45}s" draggable="false" /><div class="buddy-shadow"></div>`;
+          attachDollDrag(slot, env.id, "quad", idx);
+          layer.appendChild(slot);
+        });
+        return;
+      }
+
+      const seats = env.seats[state.seating] || env.seats.solo;
+      seats.slice(0, 2).forEach((seat, idx) => {
+        const buddy = BUDDY_ROSTER.find((b) => b.id === state.buddies[idx]) || BUDDY_ROSTER[idx % BUDDY_ROSTER.length];
+        const slot = document.createElement("div");
+        slot.className = "buddy-slot";
+        const coord = getSeatCoord(env, state.seating, idx, seat);
+        applySeatStyle(slot, coord);
+        slot.innerHTML = `<div class="buddy-name-tag">${buddy.name}</div><img class="buddy-sprite" src="${buddy.src}" alt="${buddy.name}" style="animation-delay:${idx * 0.55}s" draggable="false" /><div class="buddy-shadow"></div>`;
+        attachDollDrag(slot, env.id, state.seating, idx);
+        layer.appendChild(slot);
+      });
+    }
+
+    function renderEnvThumbs() {
+      const wrap = document.getElementById("env-thumbs");
+      wrap.innerHTML = "";
+      Object.values(ENVIRONMENTS).forEach((env) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `room-chip ${state.roomId === env.id ? "active" : ""}`;
+        btn.innerHTML = `<img src="${env.bgUrl}" alt="${env.name}" onerror="this.style.display='none'" /><span>${env.name.replace(" ROOM", "")}</span>`;
+        btn.onclick = () => { state.roomId = env.id; saveState(); renderEnvThumbs(); renderRoom(); };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderBuddyPicker() {
+      const isGroup = state.seating === "group";
+      const isQuad = state.seating === "quad";
+      const note = document.getElementById("group-buddy-note");
+      note.style.display = isGroup ? "block" : "none";
+
+      const maxSeats = state.seating === "solo" ? 1 : (isQuad ? 4 : 2);
+      const wrap = document.getElementById("buddy-picker");
+      wrap.innerHTML = "";
+      BUDDY_ROSTER.forEach((b) => {
+        const seatIdx = isGroup ? -1 : state.buddies.slice(0, maxSeats).indexOf(b.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isGroup;
+        btn.className = `buddy-card ${seatIdx !== -1 ? "selected" : ""} ${isGroup ? "disabled" : ""}`;
+        btn.innerHTML = `<img src="${b.src}" alt="${b.name}" /><span>${b.name}${seatIdx !== -1 && !isQuad ? ` ·${seatIdx + 1}` : ""}</span>`;
+        btn.onclick = () => {
+          if (isGroup || isQuad) return;
+          const next = state.buddies.filter((id) => id !== b.id);
+          next.unshift(b.id);
+          state.buddies = normalizeBuddyIds(next);
+          saveState(); renderBuddyPicker(); renderRoom();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    /* =====================================================================
+       TAB-SAFE TIMER + PERIODIC PROGRESS SAVES
+       ===================================================================== */
+    let timerInterval = null;
+    let periodicSaveInterval = null;
+
+    const formatClock = (sec) => {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    };
+
+    const getRemainingSec = () => {
+      if (state.timer.status === "running" && state.timer.endTimestamp) {
+        return Math.max(0, Math.ceil((state.timer.endTimestamp - Date.now()) / 1000));
+      }
+      return state.timer.remainingSec;
+    };
+
+    function syncTimerUI() {
+      const txt = formatClock(getRemainingSec());
+      document.getElementById("timer-readout").textContent = txt;
+      document.getElementById("focus-timer-text").textContent = txt;
+      document.getElementById("focus-pause-btn").textContent = state.timer.status === "paused" ? "Resume" : "Pause";
+      document.body.classList.toggle("focus-mode", state.timer.status === "running" || state.timer.status === "paused");
+    }
+
+    function startPeriodicSaves() {
+      clearInterval(periodicSaveInterval);
+      periodicSaveInterval = setInterval(() => {
+        if (state.timer.status === "running") {
+          state.timer.remainingSec = getRemainingSec();
+          saveState();
+        }
+      }, 5000);
+    }
+
+    function startTimer() {
+      const baseSec = state.timer.status === "paused" ? state.timer.remainingSec : state.timer.durationSec;
+      state.timer.activeSessionId = state.timer.status === "paused" && state.timer.activeSessionId
+        ? state.timer.activeSessionId
+        : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      state.timer.status = "running";
+      state.timer.sessionRewardClaimed = false;
+      state.timer.snapshot = { era: state.selectedEra, mode: state.rewardMode, durationSec: baseSec };
+      state.timer.endTimestamp = Date.now() + baseSec * 1000;
+      saveState();
+      syncTimerUI();
+      startPeriodicSaves();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        syncTimerUI();
+        if (state.timer.status === "running" && getRemainingSec() <= 0) {
+          clearInterval(timerInterval);
+          clearInterval(periodicSaveInterval);
+          completeSession();
+        }
+      }, 250);
+    }
+
+    function pauseTimer() {
+      if (state.timer.status !== "running") return;
+      state.timer.remainingSec = getRemainingSec();
+      state.timer.endTimestamp = null;
+      state.timer.status = "paused";
+      clearInterval(timerInterval);
+      clearInterval(periodicSaveInterval);
+      saveState();
+      syncTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      clearInterval(periodicSaveInterval);
+      state.timer.status = "idle";
+      state.timer.endTimestamp = null;
+      state.timer.remainingSec = state.timer.durationSec;
+      state.timer.sessionRewardClaimed = false;
+      saveState();
+      syncTimerUI();
+    }
+
+    function completeSession() {
+      if (state.timer.status === "completed" && state.timer.activeSessionId && state.claimedSessionIds.includes(state.timer.activeSessionId)) {
+        return;
+      }
+      const snap = state.timer.snapshot || { era: state.selectedEra, mode: state.rewardMode, durationSec: state.timer.durationSec };
+      const sessionId = state.timer.activeSessionId || `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      state.timer.status = "completed";
+      state.timer.endTimestamp = null;
+      state.timer.remainingSec = state.timer.durationSec;
+      state.timer.activeSessionId = sessionId;
+      const alreadyLogged = state.history.some((h) => h.id === sessionId);
+      const entry = alreadyLogged
+        ? state.history.find((h) => h.id === sessionId)
+        : { id: sessionId, completedAt: new Date().toISOString(), durationSec: snap.durationSec, era: snap.era, mode: snap.mode, cardId: null, outcome: "completed" };
+      if (!alreadyLogged) state.history.unshift(entry);
+      saveState();
+      syncTimerUI();
+      if (state.settings.sound) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.frequency.value = 660; gain.gain.setValueAtTime(0.07, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.9);
+        } catch {}
+      }
+      openCompletionModal(entry);
+    }
+
+    function handleVisibilityOrSync() {
+      const fresh = loadState();
+      if (fresh.timer && fresh.timer.lastSavedAt && (!state.timer.lastSavedAt || fresh.timer.lastSavedAt >= state.timer.lastSavedAt)) {
+        state = fresh;
+      }
+      if (state.timer.status === "running") {
+        if (getRemainingSec() <= 0) {
+          clearInterval(timerInterval);
+          clearInterval(periodicSaveInterval);
+          completeSession();
+        } else {
+          syncTimerUI();
+          startPeriodicSaves();
+          if (!timerInterval) {
+            timerInterval = setInterval(() => {
+              syncTimerUI();
+              if (state.timer.status === "running" && getRemainingSec() <= 0) {
+                clearInterval(timerInterval);
+                clearInterval(periodicSaveInterval);
+                completeSession();
+              }
+            }, 250);
+          }
+        }
+      } else {
+        syncTimerUI();
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (state.timer.status === "running") state.timer.remainingSec = getRemainingSec();
+        saveState();
+      } else {
+        handleVisibilityOrSync();
+      }
+    });
+    window.addEventListener("pageshow", handleVisibilityOrSync);
+    window.addEventListener("focus", handleVisibilityOrSync);
+    window.addEventListener("pagehide", () => {
+      if (state.timer.status === "running") state.timer.remainingSec = getRemainingSec();
+      saveState();
+      savePlaylists();
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) handleVisibilityOrSync();
+      if (e.key === PLAYLISTS_STORAGE_KEY) { playlists = loadPlaylists(); renderPlaylistSection(); }
+    });
+
+    function openCompletionModal(entry) {
+      const modal = document.getElementById("reward-modal");
+      const body = document.getElementById("reward-modal-body");
+      const eraLabel = entry.era === "all" ? "ALL ERAS" : (packImages[entry.era]?.title || entry.era);
+      body.innerHTML = `
+        <h2 style="margin:0 0 6px; font-family:var(--font-display);">★ Session Complete!</h2>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.9rem;">${Math.round(entry.durationSec / 60)} min · ${eraLabel}</p>
+        <button id="reveal-reward-btn" class="btn-start" style="width:100%;" type="button">${entry.mode === "curated" ? "Choose Photocard" : "Pull Random Photocard"}</button>
+      `;
+      modal.classList.add("open");
+      document.getElementById("reveal-reward-btn").onclick = () => {
+        if (state.timer.sessionRewardClaimed) return;
+        const eligible = getEligibleCards(entry.era);
+        const unowned = eligible.filter((c) => !state.collection[c.id]);
+        const pool = unowned.length ? unowned : eligible;
+        if (!pool.length || (!unowned.length && !state.settings.allowDuplicates)) {
+          body.innerHTML = `<h3 style="margin:0 0 8px;">${!pool.length ? "No Cards Configured Yet" : "Era Complete!"}</h3><p style="color:var(--muted);">Add URLs to <code>packImages</code> when your photocard links are ready.</p><button id="close-modal-btn" class="btn-secondary" type="button">Close</button>`;
+          document.getElementById("close-modal-btn").onclick = closeModal;
+          return;
+        }
+        const finish = (card) => {
+          if (entry.id && !state.claimedSessionIds.includes(entry.id)) {
+            state.claimedSessionIds.push(entry.id);
+          }
+          state.timer.sessionRewardClaimed = true;
+          const prev = state.collection[card.id] || { count: 0, unlockedAt: new Date().toISOString() };
+          state.collection[card.id] = { count: prev.count + 1, unlockedAt: prev.unlockedAt };
+          ensureBinderState();
+          const bPrev = state.binder.entries[card.id] || { customName: "", notes: "", customSection: "", customSubsection: "", favorite: false, count: 0, unlockedAt: prev.unlockedAt };
+          state.binder.entries[card.id] = { ...bPrev, count: (bPrev.count || 0) + 1, unlockedAt: bPrev.unlockedAt || prev.unlockedAt };
+          state.binder.removedIds = state.binder.removedIds.filter((id) => id !== card.id);
+          entry.cardId = card.id;
+          saveState();
+          body.innerHTML = `<h3 style="margin:0 0 10px;">Unlocked: ${card.label}</h3><div style="max-width:210px;margin:0 auto 14px;" class="pc-card"><div class="pc-art"><img src="${card.url}" alt="${card.label}" /></div></div><button id="close-modal-btn" class="btn-start" style="width:100%;" type="button">Save &amp; Continue</button>`;
+          document.getElementById("close-modal-btn").onclick = () => { closeModal(); renderAllViews(); };
+        };
+        if (entry.mode === "curated") {
+          body.innerHTML = `<h3 style="margin:0 0 6px;">Pick One Card</h3><div class="curated-grid" id="curated-choices"></div>`;
+          const grid = document.getElementById("curated-choices");
+          pool.slice(0, 8).forEach((c) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "pc-card"; b.style.cursor = "pointer";
+            b.innerHTML = `<div class="pc-art"><img src="${c.url}" alt="${c.label}" /></div><div class="pc-meta"><span>${c.label}</span></div>`;
+            b.onclick = () => finish(c); grid.appendChild(b);
+          });
+        } else finish(pool[Math.floor(Math.random() * pool.length)]);
+      };
+    }
+
+    function closeModal() {
+      document.getElementById("reward-modal").classList.remove("open");
+      state.timer.status = "idle"; saveState(); syncTimerUI();
+    }
+
+    function renderCollection() {
+      const cat = buildCatalog();
+      const eraF = document.getElementById("collection-era-filter").value;
+      const memF = document.getElementById("collection-member-filter").value;
+      const stF = document.getElementById("collection-status-filter").value;
+      const q = document.getElementById("collection-search").value.trim().toLowerCase();
+      const unlocked = cat.filter((c) => state.collection[c.id]).length;
+      document.getElementById("collection-stats").innerHTML = `
+        <div class="stat-box"><div class="stat-val">${unlocked} / ${cat.length}</div><div class="stat-lbl">Unlocked (${cat.length ? Math.round((unlocked / cat.length) * 100) : 0}%)</div></div>
+        <div class="stat-box"><div class="stat-val">${state.wishlist.length}</div><div class="stat-lbl">Wishlist</div></div>
+      `;
+      const grid = document.getElementById("collection-grid");
+      grid.innerHTML = "";
+      if (!cat.length) {
+        grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1; text-align:center; padding:26px; font-family:var(--font-hand); font-size:1.3rem;">No photocard image URLs added yet in <code>packImages</code> — your binder is ready whenever you fill it!</div>`;
+        return;
+      }
+      cat.filter((c) => {
+        const isU = Boolean(state.collection[c.id]);
+        const isW = state.wishlist.includes(c.id);
+        if (eraF !== "all" && c.eraKey !== eraF) return false;
+        if (memF !== "all" && c.member !== memF) return false;
+        if (stF === "unlocked" && !isU) return false;
+        if (stF === "locked" && isU) return false;
+        if (stF === "wishlist" && !isW) return false;
+        if (q && !`${c.label} ${c.eraTitle} ${c.member}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).forEach((c) => {
+        const entry = state.collection[c.id];
+        const wished = state.wishlist.includes(c.id);
+        const showImg = Boolean(entry) || !state.settings.hideLockedImages;
+        const card = document.createElement("div"); card.className = "pc-card";
+        card.innerHTML = `
+          <div class="pc-art">${showImg ? `<img src="${c.url}" alt="${c.label}" />` : `<div class="pc-locked">LOCKED<br/>${c.eraTitle}</div>`}</div>
+          <div class="pc-meta"><strong>${c.label}</strong><span style="color:var(--muted);">${c.member} · ${entry ? `x${entry.count}` : "Locked"}</span><button type="button" class="btn-secondary wish-btn">${wished ? "Wishlisted ★" : "Wishlist ☆"}</button></div>
+        `;
+        card.querySelector(".wish-btn").onclick = () => {
+          state.wishlist = wished ? state.wishlist.filter((id) => id !== c.id) : [...state.wishlist, c.id];
+          saveState(); renderCollection();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderHistory() {
+      const totalSec = state.history.reduce((s, h) => s + (h.durationSec || 0), 0);
+      document.getElementById("history-stats").innerHTML = `
+        <div class="stat-box"><div class="stat-val">${state.history.length}</div><div class="stat-lbl">Completed Sessions</div></div>
+        <div class="stat-box"><div class="stat-val">${Math.floor(totalSec / 60)}m</div><div class="stat-lbl">Total Focus Time</div></div>
+      `;
+      const list = document.getElementById("history-list");
+      list.innerHTML = state.history.length ? "" : `<div class="stat-box" style="text-align:center; font-family:var(--font-hand); font-size:1.25rem;">Your study journal is blank for now — finish a session to stamp your first entry!</div>`;
+      state.history.forEach((h) => {
+        const row = document.createElement("div"); row.className = "history-item";
+        row.innerHTML = `<span><strong>${Math.round(h.durationSec / 60)} min</strong> · ${h.era === "all" ? "ALL ERAS" : (packImages[h.era]?.title || h.era)} · ${h.mode.toUpperCase()}</span><span style="color:var(--muted); font-family:var(--font-pixel); font-size:0.95rem;">${new Date(h.completedAt).toLocaleString()}</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    async function renderProfile() {
+      document.getElementById("username-input").value = state.profile.username || "";
+      document.getElementById("profile-theme-select").value = state.profile.theme || "warm-cream";
+      document.body.setAttribute("data-theme", state.profile.theme || "warm-cream");
+      const pfp = await ProfileDB.loadPfp();
+      if (pfp) document.getElementById("pfp-preview").src = pfp;
+      const totalSec = state.history.reduce((s, h) => s + (h.durationSec || 0), 0);
+      const unlocked = buildCatalog().filter((c) => state.collection[c.id]).length;
+      document.getElementById("profile-stats").innerHTML = `
+        <div class="stat-box"><div class="stat-val">${Math.floor(totalSec / 60)}m</div><div class="stat-lbl">Focus Time</div></div>
+        <div class="stat-box"><div class="stat-val">${state.history.length}</div><div class="stat-lbl">Sessions</div></div>
+        <div class="stat-box"><div class="stat-val">${unlocked}</div><div class="stat-lbl">Cards Unlocked</div></div>
+      `;
+    }
+
+    function populateEras() {
+      const sel = document.getElementById("era-select"), filt = document.getElementById("collection-era-filter");
+      sel.innerHTML = `<option value="all">All Eras</option>`;
+      filt.innerHTML = `<option value="all">All Eras</option>`;
+      Object.entries(packImages).forEach(([k, v]) => { sel.add(new Option(v.title, k)); filt.add(new Option(v.title, k)); });
+      sel.value = state.selectedEra;
+    }
+
+    function syncSeatingChips() {
+      document.querySelectorAll("#seating-chips .pill").forEach((x) => {
+        x.classList.toggle("active", x.dataset.seats === state.seating);
+      });
+    }
+
+    function renderAllViews() {
+      populateEras();
+      syncSeatingChips();
+      renderEnvThumbs();
+      renderBuddyPicker();
+      renderRoom();
+      renderPlaylistSection();
+      renderCollection();
+      renderHistory();
+      renderProfile();
+      syncMiniYouTubePlayer();
+      document.getElementById("setting-sound").checked = state.settings.sound;
+      document.getElementById("setting-duplicates").checked = state.settings.allowDuplicates;
+      document.getElementById("setting-autohide-locked").checked = state.settings.hideLockedImages;
+      syncTimerUI();
+    }
+
+    function openSection(name) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.section === name));
+      const drawer = document.getElementById("drawer-layer");
+      if (name === "study-room") { drawer.classList.remove("open"); return; }
+      drawer.classList.add("open");
+      ["playlist", "collection", "history", "profile", "settings"].forEach((s) => {
+        document.getElementById(`section-${s}`).style.display = s === name ? "block" : "none";
+      });
+      if (name === "playlist") renderPlaylistSection();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((b) => (b.onclick = () => openSection(b.dataset.section)));
+    document.querySelectorAll(".close-sheet").forEach((b) => (b.onclick = () => openSection("study-room")));
+    document.getElementById("toggle-hud-btn").onclick = () => document.body.classList.add("hud-hidden");
+    document.getElementById("show-hud-btn").onclick = () => document.body.classList.remove("hud-hidden");
+    document.getElementById("reset-spots-btn").onclick = () => {
+      if (state.seatOffsets?.[state.roomId]) { delete state.seatOffsets[state.roomId]; saveState(); }
+      renderRoom();
+    };
+
+    document.querySelectorAll("#seating-chips .pill").forEach((b) => (b.onclick = () => {
+      state.seating = b.dataset.seats;
+      saveState(); syncSeatingChips(); renderBuddyPicker(); renderRoom();
+    }));
+
+    document.querySelectorAll("#duration-chips .pill").forEach((b) => (b.onclick = () => {
+      document.querySelectorAll("#duration-chips .pill").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      const inp = document.getElementById("custom-duration-input");
+      if (b.dataset.mins === "custom") { inp.style.display = "inline-block"; state.timer.durationSec = (Number(inp.value) || 25) * 60; }
+      else { inp.style.display = "none"; state.timer.durationSec = Number(b.dataset.mins) * 60; }
+      state.timer.remainingSec = state.timer.durationSec; saveState(); syncTimerUI();
+    }));
+
+    document.getElementById("custom-duration-input").oninput = (e) => {
+      const m = Math.max(1, Math.min(240, Number(e.target.value) || 25));
+      state.timer.durationSec = m * 60; state.timer.remainingSec = state.timer.durationSec; saveState(); syncTimerUI();
+    };
+
+    document.getElementById("era-select").onchange = (e) => { state.selectedEra = e.target.value; saveState(); };
+    document.querySelectorAll("#reward-mode-chips .pill").forEach((b) => (b.onclick = () => {
+      document.querySelectorAll("#reward-mode-chips .pill").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); state.rewardMode = b.dataset.mode; saveState();
+    }));
+
+    document.getElementById("start-session-btn").onclick = startTimer;
+    document.getElementById("focus-pause-btn").onclick = () => (state.timer.status === "running" ? pauseTimer() : startTimer());
+    document.getElementById("focus-reset-btn").onclick = resetTimer;
+
+    ["collection-era-filter", "collection-member-filter", "collection-status-filter", "collection-search"].forEach((id) => {
+      document.getElementById(id).oninput = renderCollection;
+    });
+
+    document.getElementById("pfp-input").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => { await ProfileDB.savePfp(r.result); document.getElementById("pfp-preview").src = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("save-profile-btn").onclick = () => {
+      state.profile.username = document.getElementById("username-input").value.trim() || "SHOTTIE";
+      state.profile.theme = document.getElementById("profile-theme-select").value;
+      document.body.setAttribute("data-theme", state.profile.theme);
+      saveState(); renderProfile();
+    };
+
+    document.getElementById("setting-sound").onchange = (e) => { state.settings.sound = e.target.checked; saveState(); };
+    document.getElementById("setting-duplicates").onchange = (e) => { state.settings.allowDuplicates = e.target.checked; saveState(); renderCollection(); };
+    document.getElementById("setting-autohide-locked").onchange = (e) => { state.settings.hideLockedImages = e.target.checked; saveState(); renderCollection(); };
+
+    document.getElementById("export-json-btn").onclick = () => {
+      const payload = { state, playlists };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = "shottie-locked-in-backup.json"; a.click(); URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("import-json-input").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const rawObj = JSON.parse(r.result);
+          const candidate = rawObj?.state && typeof rawObj.state === "object" ? rawObj.state : rawObj;
+          if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) throw new Error("Invalid backup structure");
+          const merged = { ...structuredClone(DEFAULT_STATE), ...candidate, version: 2 };
+          merged.collection = (candidate.collection && typeof candidate.collection === "object") ? candidate.collection : {};
+          merged.wishlist = Array.isArray(candidate.wishlist) ? candidate.wishlist.filter((x) => typeof x === "string") : [];
+          merged.history = Array.isArray(candidate.history) ? candidate.history : [];
+          merged.claimedSessionIds = Array.isArray(candidate.claimedSessionIds) ? candidate.claimedSessionIds : [];
+          merged.buddies = normalizeBuddyIds(merged.buddies);
+          state = merged;
+          if (Array.isArray(rawObj?.playlists) && rawObj.playlists.length) {
+            playlists = rawObj.playlists;
+            activePlaylistId = playlists[0].id;
+            savePlaylists();
+          }
+          saveState(); renderAllViews();
+        } catch { alert("Invalid JSON backup file."); }
+      };
+      r.readAsText(f);
+    };
+
+    document.getElementById("reset-data-btn").onclick = () => {
+      if (!confirm("Reset all local study history, profile, playlists, and photocard progress?")) return;
+      state = structuredClone(DEFAULT_STATE); ensureBinderState(); saveState();
+      playlists = structuredClone(DEFAULT_PLAYLISTS); activePlaylistId = playlists[0].id; savePlaylists();
+      try { const req = indexedDB.deleteDatabase("shotville_pfp_db"); req.onsuccess = () => { const img = document.getElementById("pfp-preview"); if (img) img.src = ""; }; } catch {}
+      renderAllViews();
+    };
+
+    let binderTab = "owned";
+    function openBinderSite() { document.body.classList.add("binder-open"); renderBinderSite(); }
+    function closeBinderSite() { document.body.classList.remove("binder-open"); openSection("study-room"); }
+
+    function renderBinderSite() {
+      ensureBinderState();
+      const cat = buildCatalog();
+      const eraSel = document.getElementById("binder-era-filter");
+      const secSel = document.getElementById("binder-section-filter");
+      if (eraSel && eraSel.options.length <= 1) {
+        Object.entries(packImages).forEach(([k, v]) => eraSel.add(new Option(v.title, k)));
+      }
+      if (secSel) {
+        const cur = secSel.value;
+        secSel.innerHTML = `<option value="all">All Sections</option>`;
+        (state.binder.customSections || []).forEach((s) => secSel.add(new Option(s, s)));
+        secSel.value = cur || "all";
+      }
+      const eraF = eraSel?.value || "all";
+      const memF = document.getElementById("binder-member-filter")?.value || "all";
+      const secF = secSel?.value || "all";
+      const sortBy = document.getElementById("binder-sort")?.value || "recent";
+      const q = (document.getElementById("binder-search")?.value || "").trim().toLowerCase();
+
+      const ownedCount = cat.filter((c) => Boolean(state.collection[c.id]) && !state.binder.removedIds.includes(c.id)).length;
+      const favCount = Object.values(state.binder.entries).filter((e) => e && e.favorite).length;
+
+      document.getElementById("binder-stats").innerHTML = `
+        <div class="stat-box"><div class="stat-val">${ownedCount} / ${cat.length}</div><div class="stat-lbl">In Personal Binder</div></div>
+        <div class="stat-box"><div class="stat-val">${favCount}</div><div class="stat-lbl">Favourites</div></div>
+        <div class="stat-box"><div class="stat-val">${state.wishlist.length}</div><div class="stat-lbl">Wishlist</div></div>
+        <div class="stat-box"><div class="stat-val">${state.binder.customSections.length}</div><div class="stat-lbl">Custom Sections</div></div>
+      `;
+
+      let items = cat.filter((c) => {
+        const isOwned = Boolean(state.collection[c.id]) && !state.binder.removedIds.includes(c.id);
+        const isWished = state.wishlist.includes(c.id);
+        const bEntry = state.binder.entries[c.id] || {};
+        if (binderTab === "owned" && !isOwned) return false;
+        if (binderTab === "wishlist" && !isWished) return false;
+        if (eraF !== "all" && c.eraKey !== eraF) return false;
+        if (memF !== "all" && c.member !== memF) return false;
+        if (secF !== "all" && bEntry.customSection !== secF) return false;
+        const displayName = bEntry.customName || c.label;
+        if (q && !`${displayName} ${c.eraTitle} ${c.member} ${bEntry.notes || ""} ${bEntry.customSection || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sortBy === "title") items.sort((a, b) => (state.binder.entries[a.id]?.customName || a.label).localeCompare(state.binder.entries[b.id]?.customName || b.label));
+      if (sortBy === "fav") items.sort((a, b) => Number(Boolean(state.binder.entries[b.id]?.favorite)) - Number(Boolean(state.binder.entries[a.id]?.favorite)));
+
+      const grid = document.getElementById("binder-grid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1; text-align:center; padding:28px;">
+          <strong>No photocards in this view yet.</strong>
+          <div class="stat-lbl" style="margin-top:6px;">Complete focus sessions to pull cards, or switch to Master Catalogue / Wishlist.</div>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      items.forEach((c) => {
+        const bEntry = state.binder.entries[c.id] || {};
+        const isOwned = Boolean(state.collection[c.id]) && !state.binder.removedIds.includes(c.id);
+        const isWished = state.wishlist.includes(c.id);
+        const title = bEntry.customName || c.label;
+        const cardEl = document.createElement("div");
+        cardEl.className = "pc-card";
+        cardEl.innerHTML = `
+          <div class="pc-art">${(isOwned || !state.settings.hideLockedImages) ? `<img src="${c.url}" alt="${title}" loading="lazy" />` : `<div class="pc-locked">LOCKED<br/>${c.eraTitle}</div>`}</div>
+          <div class="pc-meta">
+            <strong>${title}</strong>
+            <span style="color:var(--muted);">${c.member} · ${bEntry.customSection || c.eraTitle}${bEntry.favorite ? " · ♥" : ""}</span>
+            ${bEntry.notes ? `<span style="font-size:0.72rem; color:var(--ink);">${bEntry.notes}</span>` : ""}
+            <div class="binder-card-actions">
+              <button type="button" class="btn-secondary b-edit">${isOwned ? "Edit" : "Note"}</button>
+              <button type="button" class="btn-secondary b-fav">${bEntry.favorite ? "♥" : "♡"}</button>
+            </div>
+            <div class="binder-card-actions">
+              <button type="button" class="btn-secondary b-wish">${isWished ? "Saved ★" : "Wish ☆"}</button>
+              ${isOwned
+                ? `<button type="button" class="btn-secondary b-rm" style="background:#f6c2cb;">Remove</button>`
+                : `<button type="button" class="btn-secondary b-rec">${state.collection[c.id] ? "Restore" : "Collect"}</button>`}
+            </div>
+          </div>
+        `;
+        cardEl.querySelector(".b-edit").onclick = () => {
+          const nextName = prompt("Personal card label:", bEntry.customName || c.label);
+          if (nextName === null) return;
+          const nextNote = prompt("Personal note / description:", bEntry.notes || "");
+          if (nextNote === null) return;
+          const nextSec = prompt("Custom section (or blank):", bEntry.customSection || "");
+          if (nextSec === null) return;
+          state.binder.entries[c.id] = { ...bEntry, customName: nextName.trim(), notes: nextNote.trim(), customSection: nextSec.trim() };
+          if (nextSec.trim() && !state.binder.customSections.includes(nextSec.trim())) state.binder.customSections.push(nextSec.trim());
+          saveState(); renderBinderSite();
+        };
+        cardEl.querySelector(".b-fav").onclick = () => {
+          state.binder.entries[c.id] = { ...bEntry, favorite: !bEntry.favorite };
+          saveState(); renderBinderSite();
+        };
+        cardEl.querySelector(".b-wish").onclick = () => {
+          state.wishlist = isWished ? state.wishlist.filter((id) => id !== c.id) : [...state.wishlist, c.id];
+          saveState(); renderBinderSite(); renderCollection();
+        };
+        cardEl.querySelector(".b-rm")?.addEventListener("click", () => {
+          if (!confirm("Remove this photocard from your personal binder?")) return;
+          if (!state.binder.removedIds.includes(c.id)) state.binder.removedIds.push(c.id);
+          saveState(); renderBinderSite();
+        });
+        cardEl.querySelector(".b-rec")?.addEventListener("click", () => {
+          state.binder.removedIds = state.binder.removedIds.filter((id) => id !== c.id);
+          if (!state.collection[c.id]) state.collection[c.id] = { count: 1, unlockedAt: new Date().toISOString() };
+          state.binder.entries[c.id] = { ...bEntry, count: Math.max(1, bEntry.count || 1), unlockedAt: bEntry.unlockedAt || new Date().toISOString() };
+          saveState(); renderBinderSite(); renderCollection();
+        });
+        grid.appendChild(cardEl);
+      });
+    }
+
+    document.getElementById("open-binder-btn")?.addEventListener("click", openBinderSite);
+    document.getElementById("binder-back-btn")?.addEventListener("click", closeBinderSite);
+    ["owned", "catalog", "wishlist"].forEach((tab) => {
+      document.getElementById(`binder-tab-${tab}`)?.addEventListener("click", () => {
+        binderTab = tab;
+        ["owned", "catalog", "wishlist"].forEach((t) => document.getElementById(`binder-tab-${t}`)?.classList.toggle("active", t === tab));
+        renderBinderSite();
+      });
+    });
+    ["binder-era-filter", "binder-member-filter", "binder-section-filter", "binder-sort", "binder-search"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", renderBinderSite);
+      document.getElementById(id)?.addEventListener("change", renderBinderSite);
+    });
+    document.getElementById("binder-create-section-btn")?.addEventListener("click", () => {
+      const name = prompt("New custom binder section name:");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!state.binder.customSections.includes(clean)) { state.binder.customSections.push(clean); saveState(); renderBinderSite(); }
+    });
+
+    renderAllViews();
+    handleVisibilityOrSync();
+  </script>
+</body>
+</html>
